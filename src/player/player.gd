@@ -1,28 +1,24 @@
+class_name Player
 extends CharacterBody2D
 
 var input: Vector2
-var state: State
+var sm: PlayerStateMachine
+@onready var state_label: Label = $StateLabel
 
-enum State { IDLE, MOVE, IN_AIR }
+func _ready() -> void:
+	sm = PlayerStateMachine.new(self)
+	add_child(sm)
+	pass
 
 func _process(delta: float) -> void:
+	state_label.text = sm.current_state.name
+
 	input.x = Input.get_axis("left", "right")
 	input.y = Input.get_axis("up", "down")
 
-	if abs(input.x) < 0.1:
-		state = State.IDLE
-	else: 
-		state = State.MOVE
+	sm.resolve(delta)
 
 func _physics_process(delta: float) -> void:
-	move_and_slide()
+	sm.physics(delta)
 
-func resolve_state() -> void:
-	match state:
-		State.IDLE:
-			pass
-		State.MOVE:
-			pass
-		State.IN_AIR:
-			pass
-	pass
+	move_and_slide()

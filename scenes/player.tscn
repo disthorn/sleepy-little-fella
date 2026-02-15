@@ -19,3 +19,17 @@ texture = SubResource("PlaceholderTexture2D_u8vuu")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1837879426]
 top_level = true
+process_callback = 0
+
+[node name="StateLabel" type="Label" parent="." unique_id=832228322]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -542.0
+offset_top = 295.0
+offset_right = -541.0
+offset_bottom = 318.0
+grow_horizontal = 2
+grow_vertical = 2
+vertical_alignment = 1
+uppercase = true
