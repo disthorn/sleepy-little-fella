@@ -1,0 +1,9 @@
+target/
+export/
+
+.godot/
+.nomedia
+.import/
+export.cfg
+export_credentials.cfg
+*.tmp
