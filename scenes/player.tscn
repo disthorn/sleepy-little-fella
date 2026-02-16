@@ -22,14 +22,24 @@ top_level = true
 process_callback = 0
 
 [node name="StateLabel" type="Label" parent="." unique_id=832228322]
-anchors_preset = 15
-anchor_right = 1.0
+top_level = true
+anchors_preset = 2
+anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = -542.0
-offset_top = 295.0
-offset_right = -541.0
-offset_bottom = 318.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = -301.0
+offset_top = -209.0
+offset_right = -300.0
+offset_bottom = -186.0
+grow_vertical = 0
 vertical_alignment = 1
 uppercase = true
+
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=1765151495]
+wait_time = 0.1
+one_shot = true
+ignore_time_scale = true
+
+[node name="BufferTimer" type="Timer" parent="." unique_id=106149543]
+wait_time = 0.1
+one_shot = true
+ignore_time_scale = true

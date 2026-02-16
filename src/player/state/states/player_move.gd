@@ -1,4 +1,4 @@
-extends PlayerState
+extends PlayerGrounded
 class_name PlayerMove
 
 func _init() -> void:
@@ -9,3 +9,12 @@ func resolve(delta: float) -> void:
 
 	if is_zero_approx(player.input.x):
 		sm.change_state(sm.idle_state)
+
+func physics(delta: float) -> void:
+	super.physics(delta)
+
+	player.velocity.x = lerpf(
+						player.velocity.x, 
+						player.input.x * player.stats.speed, 
+						smoothstep(0.0, 1.0, player.stats.accel * delta)
+						)
