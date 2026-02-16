@@ -9,6 +9,7 @@ size = Vector2(16, 24)
 size = Vector2(16, 24)
 
 [node name="Player" type="CharacterBody2D" unique_id=2016400039]
+collision_layer = 2
 script = ExtResource("1_3vyb7")
 
 [node name="Collider" type="CollisionShape2D" parent="." unique_id=254221966]

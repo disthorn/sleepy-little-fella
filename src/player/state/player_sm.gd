@@ -10,6 +10,7 @@ var move_state: PlayerMove
 var in_air_state: PlayerInAir
 var jump_state: PlayerJump
 var ledge_state: PlayerLedge
+var ledge_jump_state: PlayerLedgeJump
 
 func _init() -> void:
 	name = 'StateMachine'
@@ -27,6 +28,8 @@ func _ready() -> void:
 	add_child(jump_state)
 	ledge_state = PlayerLedge.new()
 	add_child(ledge_state)
+	ledge_jump_state = PlayerLedgeJump.new()
+	add_child(ledge_jump_state)
 
 	current_state = idle_state
 	current_state.enter()

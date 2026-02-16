@@ -1,6 +1,9 @@
 extends PlayerState
 class_name PlayerGrounded
 
+func exit() -> void:
+	player.coyote_timer.start()
+
 func resolve(delta: float) -> void:
 	super.resolve(delta)
 

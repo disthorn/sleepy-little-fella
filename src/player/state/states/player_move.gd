@@ -13,6 +13,7 @@ func resolve(delta: float) -> void:
 func physics(delta: float) -> void:
 	super.physics(delta)
 
+	player.dir = round(signf(player.input.x))
 	player.velocity.x = lerpf(
 						player.velocity.x, 
 						player.input.x * player.stats.speed, 
