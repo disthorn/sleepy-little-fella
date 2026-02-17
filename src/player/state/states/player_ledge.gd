@@ -14,7 +14,7 @@ func enter() -> void:
 
 	var l = player.get_ledge_pos()
 	if l == Vector2.INF:
-		sm.change_state(sm.in_air_state)
+		sm.change_state(sm.in_air)
 		return;
 
 	ledge_pos = l
@@ -25,7 +25,7 @@ func resolve(delta: float) -> void:
 
 	if player.input.y > 0.0:
 		player.position = ledge_pos.round()
-		sm.change_state(sm.in_air_state)
+		sm.change_state(sm.in_air)
 	elif player.buffer_timer.time_left > 0.0:
-		player.position = ledge_pos.round() - Vector2(0.0, 4.0)
-		sm.change_state(sm.ledge_jump_state)
+		player.position = ledge_pos.round()
+		sm.change_state(sm.ledge_jump)

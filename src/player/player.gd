@@ -1,10 +1,13 @@
 class_name Player
 extends CharacterBody2D
 
+# TODO: Enemies take you to strange places
+
 var input: Vector2
 var sm: PlayerStateMachine
 @onready var state_label: Label = $StateLabel
 
+@onready var climb_area: Area2D = $ClimbArea
 @onready var collider: CollisionShape2D = $Collider
 @onready var buffer_timer: Timer = $BufferTimer
 @onready var coyote_timer: Timer = $CoyoteTimer
@@ -19,6 +22,8 @@ var min_jump_vel: float
 var dir: int
 
 var curr_y_vel: float
+
+var should_climb := false
 
 func _ready() -> void:
 	sm = PlayerStateMachine.new()
@@ -37,6 +42,18 @@ func _process(delta: float) -> void:
 	input.x = Input.get_axis("left", "right")
 	input.y = Input.get_axis("up", "down")
 
+	if Input.is_action_pressed("climb"):
+		if climb_area.monitoring:
+			should_climb = climb_area.has_overlapping_bodies()
+		else:
+			climb_area.monitoring = true
+			climb_area.monitorable = true
+	else:
+		if climb_area.monitoring:
+			climb_area.monitoring = false
+			climb_area.monitorable = false
+		should_climb = false
+
 	sm.resolve(delta)
 
 func _physics_process(delta: float) -> void:
@@ -44,7 +61,9 @@ func _physics_process(delta: float) -> void:
 	sm.physics(delta)
 
 	if velocity.y >= 0.0:
-		collider.disabled = false
+		if collider.disabled:
+			collider.set_deferred("disabled", false)
+			fix_overlap()
 
 	move_and_slide()
 
@@ -71,10 +90,12 @@ func check_ledge() -> void:
 		var to = position + Vector2(dir * 10.0, -12.0 + i * 4.0)
 		var result = get_world_2d().direct_space_state.intersect_ray(
 			PhysicsRayQueryParameters2D.create(from, to, 1, [get_rid()]))
-		get_ledge_result(result.is_empty(), i)
+		get_ledge_result(result, i)
 
-func get_ledge_result(empty: bool, i: int) -> void:
-	if !empty:
+func get_ledge_result(result: Dictionary, i: int) -> void:
+	if !result.is_empty():
+		if result.get("normal").abs().x != 1.0:
+			return
 		if i == 0:
 			ledge.upper = true
 			return
@@ -99,12 +120,45 @@ func get_ledge_pos() -> Vector2:
 		var to = position + Vector2(dir * 32.0, -4.0 - i)
 		var result = get_world_2d().direct_space_state.intersect_ray(
 			PhysicsRayQueryParameters2D.create(from, to, 1, [get_rid()]))
-		if result.is_empty():
+		if result.is_empty() || result.get("normal").abs().x != 1.0:
 			break
 		var r_pos: Vector2 = result.get("position")
 		pos = r_pos + offset
 		i += 0.5
 	return pos
+
+func fix_overlap() -> void:
+	var final_pos: Vector2
+
+	var first_hit := Vector2.INF
+	for i in range(-9, 9):
+		var params = PhysicsPointQueryParameters2D.new()
+		params.position = position + Vector2(i, 12.0)
+		params.collision_mask = 1
+		params.exclude = [get_rid()]
+		var result = get_world_2d().direct_space_state.intersect_point(params)
+		if !result.is_empty():
+			first_hit = params.position
+			break
+
+	if first_hit == Vector2.INF:
+		return
+
+	var i = 0.0
+	while true:
+		if i > 25.0:
+			return
+		var params = PhysicsPointQueryParameters2D.new()
+		params.position = first_hit - Vector2(0.0, i)
+		params.collision_mask = 1
+		params.exclude = [get_rid()]
+		var result = get_world_2d().direct_space_state.intersect_point(params)
+		if !result.is_empty():
+			final_pos = params.position
+			i += 0.5
+		else:
+			break
+	position.y = final_pos.y - 12.0
 
 class LedgeTouch:
 	var upper: bool
@@ -119,3 +173,5 @@ class Stats:
 	var max_jump_height := 24.0
 	var min_jump_height := 4.0
 	var jump_time := 0.3
+
+	var climb_speed := 20.0

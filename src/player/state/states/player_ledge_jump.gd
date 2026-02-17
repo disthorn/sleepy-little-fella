@@ -7,9 +7,9 @@ func _init() -> void:
 func enter() -> void:
 	player.coyote_timer.stop()
 	player.curr_y_vel = -player.max_jump_vel
-	sm.change_state(sm.in_air_state)
+	sm.change_state(sm.in_air)
 
 	var tween = get_tree().create_tween()
-	tween.tween_property(player.collider, "disabled", true, 0.0)
-	tween.tween_property(player.collider, "disabled", false, 0.5)
+	tween.tween_callback(player.fix_overlap).set_delay(0.5)
+	player.collider.set_deferred("disabled", true)
 	tween.play()

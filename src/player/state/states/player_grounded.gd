@@ -8,10 +8,11 @@ func resolve(delta: float) -> void:
 	super.resolve(delta)
 
 	if player.buffer_timer.time_left > 0.0:
-		sm.change_state(sm.jump_state)
-
-	if !player.is_on_floor():
-		sm.change_state(sm.in_air_state)
+		sm.change_state(sm.jump)
+	elif !player.is_on_floor():
+		sm.change_state(sm.in_air)
+	elif player.should_climb:
+		sm.change_state(sm.climb_slide)
 
 func physics(delta: float) -> void:
 	player.curr_y_vel = 0.0

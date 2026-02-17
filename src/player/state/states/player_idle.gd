@@ -8,7 +8,7 @@ func resolve(delta: float) -> void:
 	super.resolve(delta)
 
 	if !is_zero_approx(player.input.x):
-		sm.change_state(sm.move_state)
+		sm.change_state(sm.move)
 
 func physics(delta: float) -> void:
 	super.physics(delta)

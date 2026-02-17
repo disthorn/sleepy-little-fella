@@ -4,13 +4,16 @@ class_name PlayerStateMachine
 var player: Player
 
 var current_state: PlayerState
+var last_state: PlayerState
 
-var idle_state: PlayerIdle
-var move_state: PlayerMove
-var in_air_state: PlayerInAir
-var jump_state: PlayerJump
-var ledge_state: PlayerLedge
-var ledge_jump_state: PlayerLedgeJump
+var idle: PlayerIdle
+var move: PlayerMove
+var in_air: PlayerInAir
+var jump: PlayerJump
+var ledge: PlayerLedge
+var ledge_jump: PlayerLedgeJump
+var climb: PlayerClimb
+var climb_slide: PlayerClimbSlide
 
 func _init() -> void:
 	name = 'StateMachine'
@@ -18,21 +21,21 @@ func _init() -> void:
 func _ready() -> void:
 	player = get_parent()
 
-	idle_state = PlayerIdle.new()
-	add_child(idle_state)
-	move_state = PlayerMove.new()
-	add_child(move_state)
-	in_air_state = PlayerInAir.new()
-	add_child(in_air_state)
-	jump_state = PlayerJump.new()
-	add_child(jump_state)
-	ledge_state = PlayerLedge.new()
-	add_child(ledge_state)
-	ledge_jump_state = PlayerLedgeJump.new()
-	add_child(ledge_jump_state)
+	idle = add_state(PlayerIdle.new())
+	move = add_state(PlayerMove.new())
+	in_air = add_state(PlayerInAir.new())
+	jump = add_state(PlayerJump.new())
+	ledge = add_state(PlayerLedge.new())
+	ledge_jump = add_state(PlayerLedgeJump.new())
+	climb = add_state(PlayerClimb.new())
+	climb_slide = add_state(PlayerClimbSlide.new())
 
-	current_state = idle_state
+	current_state = idle
 	current_state.enter()
+
+func add_state(state: PlayerState) -> PlayerState:
+	add_child(state)
+	return state
 
 func resolve(delta: float) -> void:
 	current_state.resolve(delta)
@@ -42,5 +45,6 @@ func physics(delta: float) -> void:
 
 func change_state(new_state: PlayerState) -> void:
 	current_state.exit()
+	last_state = current_state
 	current_state = new_state
 	current_state.enter()
