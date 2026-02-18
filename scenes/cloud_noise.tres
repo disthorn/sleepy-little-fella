@@ -2,7 +2,7 @@
 
 [sub_resource type="Gradient" id="Gradient_0hq0q"]
 interpolation_mode = 2
-offsets = PackedFloat32Array(0.74251497, 0.81447965)
+offsets = PackedFloat32Array(0.74251497, 0.7818182)
 colors = PackedColorArray(0.1362122, 0.1362122, 0.13621219, 1, 1, 1, 1, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_inqnh"]
@@ -10,8 +10,8 @@ frequency = 0.0012
 fractal_octaves = 4
 
 [resource]
-width = 1280
-height = 720
+width = 640
+height = 360
 generate_mipmaps = false
 noise = SubResource("FastNoiseLite_inqnh")
 color_ramp = SubResource("Gradient_0hq0q")

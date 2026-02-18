@@ -4,8 +4,15 @@
 
 [sub_resource type="Environment" id="Environment_uwrxv"]
 background_mode = 3
+background_color = Color(1, 1, 1, 1)
+background_energy_multiplier = 16.0
+background_canvas_max_layer = -10
+ambient_light_source = 1
+reflected_light_source = 1
 glow_enabled = true
-glow_bloom = 0.15
+glow_intensity = 0.7
+glow_bloom = 0.41
+fog_density = 0.51
 
 [node name="Game" type="Node2D" unique_id=20213225]
 script = ExtResource("1_uwrxv")
@@ -21,3 +28,14 @@ render_target_update_mode = 4
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport" unique_id=288599470]
 environment = SubResource("Environment_uwrxv")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="SubViewportContainer/SubViewport" unique_id=1370160737]
+layer = -10
+
+[node name="ColorRect" type="ColorRect" parent="SubViewportContainer/SubViewport/CanvasLayer" unique_id=1747956977]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.76877016, 0.91974986, 0.9223088, 1)

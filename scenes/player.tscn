@@ -16,7 +16,7 @@ gradient = SubResource("Gradient_3vyb7")
 width = 16
 height = 24
 
-[node name="Player" type="CharacterBody2D" unique_id=2016400039]
+[node name="Player" type="CharacterBody2D" unique_id=2016400039 groups=["player"]]
 collision_layer = 2
 floor_snap_length = 2.0
 platform_floor_layers = 4294901761
