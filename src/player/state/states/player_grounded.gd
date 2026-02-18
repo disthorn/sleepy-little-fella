@@ -1,6 +1,9 @@
 extends PlayerState
 class_name PlayerGrounded
 
+func _init(_sm: PlayerStateMachine) -> void:
+	super._init(_sm)
+
 func exit() -> void:
 	player.coyote_timer.start()
 
@@ -14,5 +17,5 @@ func resolve(delta: float) -> void:
 	elif player.should_climb:
 		sm.change_state(sm.climb_slide)
 
-func physics(delta: float) -> void:
-	player.curr_y_vel = 0.0
+func physics(_delta: float) -> void:
+	sm.player.curr_y_vel = 0.0

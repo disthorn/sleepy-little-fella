@@ -15,6 +15,10 @@ run/main_scene="uid://c8qtn0d0577ry"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Game="*uid://c7slgddcnqxar"
+
 [display]
 
 window/size/viewport_width=640
@@ -78,3 +82,4 @@ textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+viewport/hdr_2d=true

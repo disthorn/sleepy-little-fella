@@ -1,7 +1,8 @@
 extends PlayerGrounded
 class_name PlayerIdle
 
-func _init() -> void:
+func _init(_sm: PlayerStateMachine) -> void:
+	super._init(_sm)
 	name = 'Idle'
 
 func resolve(delta: float) -> void:

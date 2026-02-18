@@ -5,7 +5,6 @@ extends CharacterBody2D
 
 var input: Vector2
 var sm: PlayerStateMachine
-@onready var state_label: Label = $StateLabel
 
 @onready var climb_area: Area2D = $ClimbArea
 @onready var collider: CollisionShape2D = $Collider
@@ -26,16 +25,13 @@ var curr_y_vel: float
 var should_climb := false
 
 func _ready() -> void:
-	sm = PlayerStateMachine.new()
-	add_child(sm)
+	sm = PlayerStateMachine.new(self)
 
 	gravity = 2.0 * stats.max_jump_height / pow(stats.jump_time, 2.0);
 	max_jump_vel = 2.0 * stats.max_jump_height / stats.jump_time;
 	min_jump_vel = sqrt(2.0 * gravity * stats.min_jump_height);
 
 func _process(delta: float) -> void:
-	state_label.text = sm.current_state.name
-
 	if Input.is_action_just_pressed("jump"):
 		buffer_timer.start()
 

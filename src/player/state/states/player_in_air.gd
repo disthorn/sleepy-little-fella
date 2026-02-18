@@ -1,7 +1,8 @@
 extends PlayerState
 class_name PlayerInAir
 
-func _init() -> void:
+func _init(_sm: PlayerStateMachine) -> void:
+	super._init(_sm)
 	name = 'InAir'
 
 func resolve(delta: float) -> void:
@@ -16,7 +17,7 @@ func resolve(delta: float) -> void:
 			if signf(player.input.x) == player.dir:
 				sm.change_state(sm.ledge)
 	elif Input.is_action_just_released("jump"):
-		if sm.last_state == PlayerJump || sm.last_state == PlayerLedgeJump:
+		if sm.last_state.name == "Jump" || "LedgeJump":
 			if player.curr_y_vel < player.min_jump_vel && player.curr_y_vel < 0.01:
 				player.curr_y_vel = max(player.curr_y_vel, -player.min_jump_vel)
 	elif player.should_climb:

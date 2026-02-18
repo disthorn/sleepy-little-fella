@@ -1,20 +1,20 @@
-extends Node
 class_name PlayerState
 
 var player: Player
 var sm: PlayerStateMachine
+var name: String
 
-func _ready() -> void:
-	sm = get_parent()
-	player = sm.get_parent()
+func _init(_sm: PlayerStateMachine) -> void:
+	sm = _sm
+	player = sm.player
 
 func enter() -> void:
 	pass
 
-func resolve(delta: float) -> void:
+func resolve(_delta: float) -> void:
 	pass
 
-func physics(delta: float) -> void:
+func physics(_delta: float) -> void:
 	pass
 
 func exit() -> void:

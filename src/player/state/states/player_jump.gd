@@ -1,7 +1,8 @@
 extends PlayerState
 class_name PlayerJump
 
-func _init() -> void:
+func _init(_sm: PlayerStateMachine) -> void:
+	super._init(_sm)
 	name = 'Jump'
 
 func enter() -> void:

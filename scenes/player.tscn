@@ -8,8 +8,13 @@ size = Vector2(16, 24)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3vyb7"]
 size = Vector2(16, 24)
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_u8vuu"]
-size = Vector2(16, 24)
+[sub_resource type="Gradient" id="Gradient_3vyb7"]
+colors = PackedColorArray(0.78431374, 0.78431374, 0.78431374, 1, 0.78775924, 0.78775924, 0.78775924, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g2els"]
+gradient = SubResource("Gradient_3vyb7")
+width = 16
+height = 24
 
 [node name="Player" type="CharacterBody2D" unique_id=2016400039]
 collision_layer = 2
@@ -33,24 +38,20 @@ z_index = -1
 shape = SubResource("RectangleShape2D_3vyb7")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1662320111]
-texture = SubResource("PlaceholderTexture2D_u8vuu")
+texture = SubResource("GradientTexture2D_g2els")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1837879426]
-top_level = true
 process_callback = 0
-
-[node name="StateLabel" type="Label" parent="." unique_id=832228322]
-top_level = true
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = -301.0
-offset_top = -209.0
-offset_right = -300.0
-offset_bottom = -186.0
-grow_vertical = 0
-vertical_alignment = 1
-uppercase = true
+limit_smoothed = true
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.5
+drag_top_margin = 1.0
+drag_right_margin = 0.5
+drag_bottom_margin = 1.0
+editor_draw_limits = true
+editor_draw_drag_margin = true
 
 [node name="CoyoteTimer" type="Timer" parent="." unique_id=1765151495]
 wait_time = 0.1

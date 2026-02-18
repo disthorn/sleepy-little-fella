@@ -1,4 +1,3 @@
-extends Node
 class_name PlayerStateMachine
 
 var player: Player
@@ -15,27 +14,20 @@ var ledge_jump: PlayerLedgeJump
 var climb: PlayerClimb
 var climb_slide: PlayerClimbSlide
 
-func _init() -> void:
-	name = 'StateMachine'
+func _init(_player: Player) -> void:
+	player = _player
 
-func _ready() -> void:
-	player = get_parent()
-
-	idle = add_state(PlayerIdle.new())
-	move = add_state(PlayerMove.new())
-	in_air = add_state(PlayerInAir.new())
-	jump = add_state(PlayerJump.new())
-	ledge = add_state(PlayerLedge.new())
-	ledge_jump = add_state(PlayerLedgeJump.new())
-	climb = add_state(PlayerClimb.new())
-	climb_slide = add_state(PlayerClimbSlide.new())
+	idle = PlayerIdle.new(self)
+	move = PlayerMove.new(self)
+	in_air = PlayerInAir.new(self)
+	jump = PlayerJump.new(self)
+	ledge = PlayerLedge.new(self)
+	ledge_jump = PlayerLedgeJump.new(self)
+	climb = PlayerClimb.new(self)
+	climb_slide = PlayerClimbSlide.new(self)
 
 	current_state = idle
 	current_state.enter()
-
-func add_state(state: PlayerState) -> PlayerState:
-	add_child(state)
-	return state
 
 func resolve(delta: float) -> void:
 	current_state.resolve(delta)

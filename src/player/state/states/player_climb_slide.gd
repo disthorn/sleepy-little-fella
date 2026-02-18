@@ -1,7 +1,8 @@
 extends PlayerState
 class_name PlayerClimbSlide
 
-func _init() -> void:
+func _init(_sm: PlayerStateMachine) -> void:
+	super._init(_sm)
 	name = 'ClimbSlide'
 
 func enter() -> void:
@@ -9,7 +10,7 @@ func enter() -> void:
 
 	var duration = player.velocity.length() * 0.01 * 0.75
 	player.curr_y_vel = 0.0
-	var tween: Tween = get_tree().create_tween()
+	var tween: Tween = sm.player.get_tree().create_tween()
 	tween.tween_property(player, "velocity", Vector2.ZERO, duration).set_ease(Tween.EaseType.EASE_OUT)
 	tween.tween_callback(sm.change_state.bind(sm.climb))
 	tween.play()

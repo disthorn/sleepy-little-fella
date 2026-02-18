@@ -3,7 +3,8 @@ class_name PlayerLedge
 
 var ledge_pos: Vector2
 
-func _init() -> void:
+func _init(_sm: PlayerStateMachine) -> void:
+	super._init(_sm)
 	name = 'Ledge'
 
 func enter() -> void:
