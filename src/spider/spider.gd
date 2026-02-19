@@ -1,9 +1,11 @@
 extends Node2D
+class_name Spider
 
-@export var move_speed := 5.0
-@export var ground_offset := 0.5
+@export var move_speed := 5.0 
+var step_distance := 30.0
 
 @onready var look_at_target: Marker2D = $LookAtTarget
+var look_at_target_default: Vector2
 
 var player: CharacterBody2D
 
@@ -15,45 +17,76 @@ var player: CharacterBody2D
 @onready var mr_leg: Marker2D = $Legs/LegMid_R/IkTarget
 @onready var br_leg: Marker2D = $Legs/LegBack_R/IkTarget
 
-@onready var head_raycast: RayCast2D = $HeadRaycast
+@onready var head_raycast_l: RayCast2D = $Body/Head/HeadRayCastL
+@onready var head_raycast_m: RayCast2D = $Body/Head/HeadRayCastM
+@onready var head_raycast_r: RayCast2D = $Body/Head/HeadRayCastR
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	if player == null:
-		player = get_tree().get_first_node_in_group("player")
-		return
-		
-	look_at_target.global_position = player.global_position
+@onready var detection_area: Area2D = $DetectionArea
+@onready var detection_timer: Timer = $DetectionTimer
+@onready var chase_end_timer: Timer = $ChaseEndTimer
+@onready var chase_wait_timer: Timer = $ChaseWaitTimer
+@onready var patrol_walk_timer: Timer = $PatrolWalkTimer
+
+@onready var head_bone: Bone2D = $Skeleton/Root/Head
+
+var sm: SpiderStateMachine
+
+func _ready() -> void:
+	sm = SpiderStateMachine.new(self)
+	look_at_target_default = look_at_target.position
+
+func _process(delta: float) -> void:
+	sm.resolve(delta)
 
 func _physics_process(delta: float) -> void:
+	sm.physics(delta)
+
 	var avg_left := (fl_leg.global_position + ml_leg.global_position + bl_leg.global_position) / 3
 	var avg_right := (fr_leg.global_position + mr_leg.global_position + br_leg.global_position) / 3
 
 	var diff = avg_left.angle_to_point(avg_right)
 	global_rotation = diff
 	
-	var hit_point := head_raycast.get_collision_point()
-	if hit_point:
-		var dist = head_raycast.global_position.distance_to(hit_point)
-		var dir = (hit_point - head_raycast.global_position).normalized()
-		if dist > 150.0:
-			global_position = global_position.lerp(global_position + dir * dist, delta)
-		if dist < 100.0:
-			global_position = global_position.lerp(global_position - dir * dist, delta)
+	if sm.current_state == SpiderAttack:
+		return
 
-	move(delta)
+	var hit_point_l := head_raycast_l.get_collision_point()
+	var hit_point_r := head_raycast_r.get_collision_point()
+	if head_raycast_l.is_colliding() || head_raycast_r.is_colliding():
+		var dist: float
+		var dir: Vector2
+		if head_raycast_l.is_colliding() && head_raycast_r.is_colliding():
+			dist = minf(head_raycast_l.global_position.distance_to(hit_point_l), head_raycast_r.global_position.distance_to(hit_point_r))
+			dir = (hit_point_l - head_raycast_l.global_position).normalized()
+		elif head_raycast_l.is_colliding() && !head_raycast_r.is_colliding():
+			dist = head_raycast_l.global_position.distance_to(hit_point_l)
+			dir = (hit_point_l - head_raycast_l.global_position).normalized()
+		else:
+			dist = head_raycast_r.global_position.distance_to(hit_point_r)
+			dir = (hit_point_r - head_raycast_r.global_position).normalized()
+		
+		if dist > 70.0:
+			global_position = global_position.move_toward(global_position + dir * dist, 50.0 * delta)
+		if dist < 50.0:
+			var mult = 1 - (dist / 40.0)
+			global_position = global_position.move_toward(global_position - dir * dist, 100.0 * delta + 50.0 * mult * delta)
 
-func move(delta: float) -> void:
-	# TODO: Spider AI: Move towards left or right wall for a duration, stand still for a duration, repeat
-	# if player gets close enough, move towards player
-	# pass
-	var dir = Input.get_axis("left", "right")
-	var forward = Vector2(cos(rotation), sin(rotation))
-	
-	if dir != 0:
-		var bob_speed: float = 15.0
-		var bob_amount: float = 30.0
-		var up = Vector2(-sin(rotation), cos(rotation))
-		position += up * sin(Time.get_ticks_msec() * 0.001 * bob_speed) * bob_amount * delta
-	
-	position += forward * dir * move_speed * delta
+
+func _on_detection_area_body_entered(body: Node2D) -> void:
+	if !player:
+		player = body
+
+	chase_end_timer.stop()
+	detection_timer.start()
+
+func _on_detection_area_body_exited(_body: Node2D) -> void:
+	detection_timer.stop()
+	chase_end_timer.start()
+
+func _on_detection_timer_timeout() -> void:
+	sm.change_state(sm.alert)
+	pass
+
+func _on_chase_end_timer_timeout() -> void:
+	sm.change_state(sm.patrol)
+	pass

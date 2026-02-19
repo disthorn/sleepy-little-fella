@@ -14,8 +14,6 @@ func resolve(delta: float) -> void:
 func physics(delta: float) -> void:
 	super.physics(delta)
 
-	player.velocity.x = lerpf(
-						player.velocity.x, 
-						0.0, 
-						smoothstep(0.0, 1.0, player.stats.decel * delta)
-						)
+
+	var weight = 1 - exp(-smoothstep(0.0, 1.0, player.stats.decel * delta))
+	player.velocity.x = lerpf(player.velocity.x, 0.0, weight)

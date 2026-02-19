@@ -27,10 +27,9 @@ func physics(delta: float) -> void:
 	player.handle_gravity(delta)
 
 	player.dir = round(signf(player.input.x))
-	player.velocity.x = lerpf(
-						player.velocity.x, 
-						player.input.x * player.stats.speed, 
-						smoothstep(0.0, 1.0, player.stats.air_accel * delta)
-						)
+
+
+	var weight = 1 - exp(-smoothstep(0.0, 1.0, player.stats.air_accel * delta))
+	player.velocity.x = lerpf(player.velocity.x, player.input.x * player.stats.speed, weight)
 
 	player.check_ledge()

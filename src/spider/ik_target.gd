@@ -1,13 +1,13 @@
 extends Marker2D
 
 @export var target: Marker2D
-var step_distance := 20.0
+var step_distance := 30.0
 
 @export var adjacent: Marker2D
 
 var is_stepping := false
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if is_stepping || (adjacent && adjacent.is_stepping):
 		return
 

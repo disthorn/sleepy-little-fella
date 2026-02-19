@@ -19,8 +19,8 @@ joint_data/0/bone_index = 1
 joint_data/0/bone2d_node = NodePath("Root/LegFront_L")
 joint_data/0/rotate_from_joint = false
 joint_data/0/enable_constraint = true
-joint_data/0/constraint_angle_min = -67.434
-joint_data/0/constraint_angle_max = 122.499985
+joint_data/0/constraint_angle_min = -49.999996
+joint_data/0/constraint_angle_max = 79.99999
 joint_data/0/constraint_angle_invert = false
 joint_data/0/constraint_in_localspace = true
 joint_data/0/editor_draw_gizmo = false
@@ -51,8 +51,8 @@ joint_data/0/bone_index = 4
 joint_data/0/bone2d_node = NodePath("Root/LegMid_L")
 joint_data/0/rotate_from_joint = false
 joint_data/0/enable_constraint = true
-joint_data/0/constraint_angle_min = -77.43399
-joint_data/0/constraint_angle_max = 112.49998
+joint_data/0/constraint_angle_min = -45.0
+joint_data/0/constraint_angle_max = 99.99999
 joint_data/0/constraint_angle_invert = false
 joint_data/0/constraint_in_localspace = true
 joint_data/0/editor_draw_gizmo = false
@@ -83,8 +83,8 @@ joint_data/0/bone_index = 7
 joint_data/0/bone2d_node = NodePath("Root/LegBack_L")
 joint_data/0/rotate_from_joint = false
 joint_data/0/enable_constraint = true
-joint_data/0/constraint_angle_min = -77.43399
-joint_data/0/constraint_angle_max = 112.49998
+joint_data/0/constraint_angle_min = -45.0
+joint_data/0/constraint_angle_max = 99.99999
 joint_data/0/constraint_angle_invert = false
 joint_data/0/constraint_in_localspace = true
 joint_data/0/editor_draw_gizmo = false
@@ -115,8 +115,8 @@ joint_data/0/bone_index = 10
 joint_data/0/bone2d_node = NodePath("Root/LegFront_R")
 joint_data/0/rotate_from_joint = false
 joint_data/0/enable_constraint = true
-joint_data/0/constraint_angle_min = 67.434
-joint_data/0/constraint_angle_max = -122.499985
+joint_data/0/constraint_angle_min = 99.99999
+joint_data/0/constraint_angle_max = -130.0
 joint_data/0/constraint_angle_invert = true
 joint_data/0/constraint_in_localspace = true
 joint_data/0/editor_draw_gizmo = false
@@ -147,8 +147,8 @@ joint_data/0/bone_index = 13
 joint_data/0/bone2d_node = NodePath("Root/LegMid_R")
 joint_data/0/rotate_from_joint = false
 joint_data/0/enable_constraint = true
-joint_data/0/constraint_angle_min = 77.43399
-joint_data/0/constraint_angle_max = -112.49998
+joint_data/0/constraint_angle_min = 79.99999
+joint_data/0/constraint_angle_max = -130.0
 joint_data/0/constraint_angle_invert = true
 joint_data/0/constraint_in_localspace = true
 joint_data/0/editor_draw_gizmo = false
@@ -179,8 +179,8 @@ joint_data/0/bone_index = 16
 joint_data/0/bone2d_node = NodePath("Root/LegBack_R")
 joint_data/0/rotate_from_joint = false
 joint_data/0/enable_constraint = true
-joint_data/0/constraint_angle_min = 77.43399
-joint_data/0/constraint_angle_max = -112.49998
+joint_data/0/constraint_angle_min = 79.99999
+joint_data/0/constraint_angle_max = -135.0
 joint_data/0/constraint_angle_invert = true
 joint_data/0/constraint_in_localspace = true
 joint_data/0/editor_draw_gizmo = false
@@ -236,9 +236,13 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 1)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1byya"]
+radius = 95.66
+height = 249.72
+
 [sub_resource type="Curve2D" id="Curve2D_evcmw"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 94.00037, 20, 0, 0, 0, 0, 157.53961, 27.656132, 0, 0, 0, 0, 172, 89.999985)
+"points": PackedVector2Array(0, 0, 0, 0, 94.00037, 20, 0, 0, 0, 0, 157.53947, 27.655952, 0, 0, 0, 0, 172, 89.999985)
 }
 point_count = 3
 
@@ -248,13 +252,17 @@ point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_algeo"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 94.000244, -9.000248, 0, 0, 0, 0, 138.23807, 37.248474, 0, 0, 0, 0, 101.99999, 90)
+"points": PackedVector2Array(0, 0, 0, 0, 94.000244, -9.000248, 0, 0, 0, 0, 138.23802, 37.248466, 0, 0, 0, 0, 101.99999, 90)
 }
 point_count = 3
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wghsh"]
+radius = 91.76
+height = 374.29
+
 [node name="Spider" type="Node2D" unique_id=1822197852]
 script = ExtResource("1_wdplg")
-ground_offset = -2.0
+move_speed = 40.0
 
 [node name="Skeleton" type="Skeleton2D" parent="." unique_id=590403894]
 modulate = Color(1, 1, 1, 0.095000006)
@@ -265,9 +273,9 @@ position = Vector2(0, 20)
 rest = Transform2D(1, 0, 0, 1, 0, 20)
 
 [node name="LegFront_L" type="Bone2D" parent="Skeleton/Root" unique_id=870393621]
-position = Vector2(-51.000286, -8.106232e-06)
-rotation = 2.6801472
-scale = Vector2(0.99996865, 0.99996865)
+position = Vector2(-51.000286, -7.6293945e-06)
+rotation = 3.0316544
+scale = Vector2(0.9999654, 0.9999654)
 rest = Transform2D(-0.99392855, 0.109713174, -0.109713174, -0.99392855, -51.000286, -7.6293945e-06)
 auto_calculate_length_and_angle = false
 length = 64.0
@@ -275,8 +283,9 @@ bone_angle = 0.0
 metadata/_local_pose_override_enabled_ = true
 
 [node name="LegFront_L2" type="Bone2D" parent="Skeleton/Root/LegFront_L" unique_id=512973141]
-position = Vector2(64.00102, -4.386902e-05)
-rotation = -0.829222
+position = Vector2(64.00104, -4.005432e-05)
+rotation = -1.281975
+scale = Vector2(1.0000008, 1.0000008)
 rest = Transform2D(0.2848228, -0.95858103, 0.95858103, 0.2848228, 64.00104, -4.005432e-05)
 auto_calculate_length_and_angle = false
 length = 64.0
@@ -284,8 +293,8 @@ bone_angle = 0.29533634
 metadata/_local_pose_override_enabled_ = true
 
 [node name="LegFront_L3" type="Bone2D" parent="Skeleton/Root/LegFront_L/LegFront_L2" unique_id=1997462765]
-position = Vector2(64.00156, -0.00016784668)
-scale = Vector2(1.0000129, 1.0000129)
+position = Vector2(64.001564, -0.00019073486)
+scale = Vector2(1.000013, 1.000013)
 rest = Transform2D(1.000013, 0, 0, 1.000013, 64.001564, -0.00019073486)
 auto_calculate_length_and_angle = false
 length = 16.0
@@ -296,8 +305,8 @@ metadata/_local_pose_override_enabled_ = true
 
 [node name="LegMid_L" type="Bone2D" parent="Skeleton/Root" unique_id=1507556131]
 position = Vector2(-52.000427, -16.00012)
-rotation = 2.422905
-scale = Vector2(0.9999676, 0.9999676)
+rotation = 2.7592838
+scale = Vector2(0.9999674, 0.9999674)
 rest = Transform2D(-0.9277755, 0.3730515, -0.3730515, -0.9277755, -52.000427, -16.00012)
 auto_calculate_length_and_angle = false
 length = 64.0
@@ -305,9 +314,9 @@ bone_angle = 0.0
 metadata/_local_pose_override_enabled_ = true
 
 [node name="LegMid_L2" type="Bone2D" parent="Skeleton/Root/LegMid_L" unique_id=1584386516]
-position = Vector2(64.00066, -0.00035858154)
-rotation = -0.917311
-scale = Vector2(0.9999978, 0.9999978)
+position = Vector2(64.00074, -0.00035762787)
+rotation = -1.4311537
+scale = Vector2(0.99999714, 0.99999714)
 rest = Transform2D(0.13918889, -0.990263, 0.990263, 0.13918889, 64.00074, -0.00035762787)
 auto_calculate_length_and_angle = false
 length = 64.0
@@ -315,8 +324,8 @@ bone_angle = 0.29533634
 metadata/_local_pose_override_enabled_ = true
 
 [node name="LegMid_L3" type="Bone2D" parent="Skeleton/Root/LegMid_L/LegMid_L2" unique_id=1491569259]
-position = Vector2(64.0016, -8.392334e-05)
-scale = Vector2(1.0000156, 1.0000156)
+position = Vector2(64.00163, -0.00012207031)
+scale = Vector2(1.0000165, 1.0000165)
 rest = Transform2D(1.0000165, 0, 0, 1.0000165, 64.00163, -0.00012207031)
 auto_calculate_length_and_angle = false
 length = 16.0
@@ -327,7 +336,7 @@ metadata/_local_pose_override_enabled_ = true
 
 [node name="LegBack_L" type="Bone2D" parent="Skeleton/Root" unique_id=354352274]
 position = Vector2(-48.00032, -29.000195)
-rotation = 2.0093977
+rotation = 2.3339887
 scale = Vector2(0.9999657, 0.9999657)
 rest = Transform2D(-0.6912082, 0.72260827, -0.72260827, -0.6912082, -48.00032, -29.000195)
 auto_calculate_length_and_angle = false
@@ -336,9 +345,9 @@ bone_angle = 0.0
 metadata/_local_pose_override_enabled_ = true
 
 [node name="LegBack_L2" type="Bone2D" parent="Skeleton/Root/LegBack_L" unique_id=178920608]
-position = Vector2(64.00127, -0.00030899048)
-rotation = -0.74294406
-scale = Vector2(0.9999997, 0.9999997)
+position = Vector2(64.0013, -0.00034332275)
+rotation = -1.3651063
+scale = Vector2(0.9999998, 0.9999998)
 rest = Transform2D(0.20424262, -0.97892016, 0.97892016, 0.20424262, 64.0013, -0.00034332275)
 auto_calculate_length_and_angle = false
 length = 64.0
@@ -346,7 +355,7 @@ bone_angle = 0.29533634
 metadata/_local_pose_override_enabled_ = true
 
 [node name="LegBack_L3" type="Bone2D" parent="Skeleton/Root/LegBack_L/LegBack_L2" unique_id=1797797590]
-position = Vector2(64.00215, -0.00016021729)
+position = Vector2(64.002174, -0.00017547607)
 scale = Vector2(1.0000163, 1.0000163)
 rest = Transform2D(1.0000163, 0, 0, 1.0000163, 64.002174, -0.00017547607)
 auto_calculate_length_and_angle = false
@@ -357,9 +366,9 @@ metadata/_local_pose_override_enabled_ = true
 [node name="Node2D" type="Node2D" parent="Skeleton/Root/LegBack_L/LegBack_L2/LegBack_L3" unique_id=1668428936]
 
 [node name="LegFront_R" type="Bone2D" parent="Skeleton/Root" unique_id=1868880930]
-position = Vector2(48.000366, -9.536743e-07)
-rotation = 0.48157623
-scale = Vector2(0.9999672, 0.9999672)
+position = Vector2(48.000366, 0)
+rotation = 0.11992231
+scale = Vector2(0.99996644, 0.99996644)
 rest = Transform2D(0.9927846, 0.11963106, -0.11963106, 0.9927846, 48.000366, 0)
 auto_calculate_length_and_angle = false
 length = 64.0
@@ -367,9 +376,9 @@ bone_angle = 0.0
 metadata/_local_pose_override_enabled_ = true
 
 [node name="LegFront_R2" type="Bone2D" parent="Skeleton/Root/LegFront_R" unique_id=487016473]
-position = Vector2(64.000824, -0.000541687)
-rotation = 0.7502812
-scale = Vector2(1.0000004, 1.0000004)
+position = Vector2(64.00084, -0.00054073334)
+rotation = 1.2229677
+scale = Vector2(1.0000005, 1.0000005)
 rest = Transform2D(0.3408574, 0.9401156, -0.9401156, 0.3408574, 64.00084, -0.00054073334)
 auto_calculate_length_and_angle = false
 length = 64.0
@@ -377,8 +386,8 @@ bone_angle = 0.29533634
 metadata/_local_pose_override_enabled_ = true
 
 [node name="LegFront_R3" type="Bone2D" parent="Skeleton/Root/LegFront_R/LegFront_R2" unique_id=1979493035]
-position = Vector2(64.001114, -0.0007171631)
-scale = Vector2(1.000011, 1.000011)
+position = Vector2(64.00122, -0.0006866455)
+scale = Vector2(1.0000113, 1.0000113)
 rest = Transform2D(1.0000113, 0, 0, 1.0000113, 64.00122, -0.0006866455)
 auto_calculate_length_and_angle = false
 length = 16.0
@@ -389,8 +398,8 @@ metadata/_local_pose_override_enabled_ = true
 
 [node name="LegMid_R" type="Bone2D" parent="Skeleton/Root" unique_id=983891247]
 position = Vector2(48.00024, -16.000103)
-rotation = 0.71587014
-scale = Vector2(0.999964, 0.999964)
+rotation = 0.36890587
+scale = Vector2(0.99996406, 0.99996406)
 rest = Transform2D(0.93268895, 0.36058217, -0.36058217, 0.93268895, 48.00024, -16.000103)
 auto_calculate_length_and_angle = false
 length = 64.0
@@ -398,9 +407,9 @@ bone_angle = 0.0
 metadata/_local_pose_override_enabled_ = true
 
 [node name="LegMid_R2" type="Bone2D" parent="Skeleton/Root/LegMid_R" unique_id=307116862]
-position = Vector2(64.001724, -0.0005187988)
-rotation = 0.85944766
-scale = Vector2(0.99999696, 0.99999696)
+position = Vector2(64.00174, -0.0005264282)
+rotation = 1.38564
+scale = Vector2(0.9999982, 0.9999982)
 rest = Transform2D(0.18409984, 0.98290575, -0.98290575, 0.18409984, 64.00174, -0.0005264282)
 auto_calculate_length_and_angle = false
 length = 64.0
@@ -408,8 +417,8 @@ bone_angle = 0.29533634
 metadata/_local_pose_override_enabled_ = true
 
 [node name="LegMid_R3" type="Bone2D" parent="Skeleton/Root/LegMid_R/LegMid_R2" unique_id=1400270402]
-position = Vector2(64.00248, 0.00019836426)
-scale = Vector2(0.9999961, 0.9999961)
+position = Vector2(64.00259, 0.00022125244)
+scale = Vector2(1.000401, 1.000401)
 rest = Transform2D(1.000401, 0, 0, 1.000401, 64.00259, 0.00022125244)
 auto_calculate_length_and_angle = false
 length = 16.0
@@ -420,8 +429,8 @@ metadata/_local_pose_override_enabled_ = true
 
 [node name="LegBack_R" type="Bone2D" parent="Skeleton/Root" unique_id=438332907]
 position = Vector2(48.00024, -29.000248)
-rotation = 1.1322114
-scale = Vector2(0.99994993, 0.99994993)
+rotation = 0.8076244
+scale = Vector2(0.9999496, 0.9999496)
 rest = Transform2D(0.69118226, 0.7226107, -0.7226107, 0.69118226, 48.00024, -29.000248)
 auto_calculate_length_and_angle = false
 length = 64.0
@@ -429,9 +438,9 @@ bone_angle = 0.0
 metadata/_local_pose_override_enabled_ = true
 
 [node name="LegBack_R2" type="Bone2D" parent="Skeleton/Root/LegBack_R" unique_id=1478039419]
-position = Vector2(64.00266, -0.00036621094)
-rotation = 0.7429349
-scale = Vector2(0.9999964, 0.9999964)
+position = Vector2(64.00264, -0.0004043579)
+rotation = 1.3650966
+scale = Vector2(0.99999565, 0.99999565)
 rest = Transform2D(0.20425132, 0.9789141, -0.9789141, 0.20425132, 64.00264, -0.0004043579)
 auto_calculate_length_and_angle = false
 length = 64.0
@@ -439,8 +448,8 @@ bone_angle = 0.29533634
 metadata/_local_pose_override_enabled_ = true
 
 [node name="LegBack_R3" type="Bone2D" parent="Skeleton/Root/LegBack_R/LegBack_R2" unique_id=531250051]
-position = Vector2(64.00285, -0.0004272461)
-scale = Vector2(1.0000123, 1.0000123)
+position = Vector2(64.00287, -0.00039672852)
+scale = Vector2(1.0000118, 1.0000118)
 rest = Transform2D(1.0000118, 0, 0, 1.0000118, 64.00287, -0.00039672852)
 auto_calculate_length_and_angle = false
 length = 16.0
@@ -463,7 +472,7 @@ head_bone = NodePath("../Skeleton/Root/Head")
 
 [node name="Head" type="Sprite2D" parent="Body" unique_id=337600706]
 z_index = 1
-position = Vector2(0, 153.33333)
+position = Vector2(0, 83.33333)
 texture = ExtResource("4_txxy0")
 offset = Vector2(0, -70)
 
@@ -476,6 +485,32 @@ texture = ExtResource("3_evcmw")
 position = Vector2(-56.666664, 63.33333)
 texture = SubResource("GradientTexture2D_1byya")
 texture_scale = 3.62
+
+[node name="HeadRayCastL" type="RayCast2D" parent="Body/Head" unique_id=1378130881]
+position = Vector2(-83.33334, -39.999992)
+scale = Vector2(3, 3)
+target_position = Vector2(0, 120)
+hit_from_inside = true
+
+[node name="HeadRayCastR" type="RayCast2D" parent="Body/Head" unique_id=125918462]
+position = Vector2(79.999985, -40)
+scale = Vector2(3, 3)
+target_position = Vector2(0, 120)
+hit_from_inside = true
+
+[node name="HeadRayCastM" type="RayCast2D" parent="Body/Head" unique_id=2109847435]
+position = Vector2(0, 76.66666)
+scale = Vector2(3, 3)
+target_position = Vector2(0, 100)
+
+[node name="HurtBox" type="Area2D" parent="Body/Head" unique_id=1848916143]
+position = Vector2(0, -43.333332)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/Head/HurtBox" unique_id=220983608]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_1byya")
 
 [node name="Body" type="Sprite2D" parent="Body" unique_id=1514266083]
 position = Vector2(0, 66.666664)
@@ -528,7 +563,7 @@ top_level = true
 position = Vector2(-96, 90)
 script = ExtResource("8_wj5t3")
 target = NodePath("../../StepTargetContainer/LegMid_L_Raycast/LegMid_L_StepTarget")
-adjacent = NodePath("../../LegMid_R/IkTarget")
+adjacent = NodePath("../../LegFront_L/IkTarget")
 
 [node name="LegBack_L" type="Node2D" parent="Legs" unique_id=1377856179 node_paths=PackedStringArray("root", "path")]
 script = ExtResource("1_c7em6")
@@ -551,7 +586,7 @@ top_level = true
 position = Vector2(-56, 90)
 script = ExtResource("8_wj5t3")
 target = NodePath("../../StepTargetContainer/LegBack_L_Raycast/LegBack_L_StepTarget")
-adjacent = NodePath("../../LegBack_R/IkTarget")
+adjacent = NodePath("../../LegMid_L/IkTarget")
 
 [node name="LegFront_R" type="Node2D" parent="Legs" unique_id=1187683862 node_paths=PackedStringArray("root", "path")]
 script = ExtResource("1_c7em6")
@@ -562,7 +597,7 @@ path = NodePath("Path")
 curve = SubResource("Curve2D_evcmw")
 
 [node name="Line" type="Line2D" parent="Legs/LegFront_R" unique_id=553683379 node_paths=PackedStringArray("path")]
-points = PackedVector2Array(94.00037, 20, 96.73057, 20.328976, 99.86409, 20.706549, 103.92837, 21.19627, 108.73724, 21.775715, 111.36274, 22.092072, 114.10458, 22.42245, 116.93949, 22.764038, 119.844215, 23.114042, 122.79546, 23.469652, 125.76999, 23.828066, 128.74452, 24.18648, 131.69577, 24.54209, 134.60048, 24.892094, 137.4354, 25.233685, 140.17723, 25.56406, 142.80273, 25.880417, 147.6116, 26.459862, 151.67587, 26.949585, 154.8094, 27.327156, 157.53961, 27.656132, 158.16095, 30.334969, 158.87408, 33.409546, 159.79904, 37.397358, 160.89346, 42.115765, 161.49098, 44.691864, 162.11497, 47.38212, 162.76015, 50.163696, 163.4212, 53.013763, 164.09286, 55.909492, 164.7698, 58.828056, 165.44676, 61.74662, 166.11841, 64.64236, 166.77946, 67.49242, 167.42465, 70.274, 168.04865, 72.96425, 168.64615, 75.54035, 169.74057, 80.25876, 170.66553, 84.24657, 171.37866, 87.321144, 172, 89.999985)
+points = PackedVector2Array(94.00037, 20, 96.73056, 20.328968, 99.864075, 20.706532, 103.92835, 21.196243, 108.73721, 21.775673, 111.3627, 22.092024, 114.10454, 22.422392, 116.939445, 22.763973, 119.844154, 23.11397, 122.7954, 23.46957, 125.76992, 23.827976, 128.74445, 24.18638, 131.6957, 24.541985, 134.6004, 24.891977, 137.4353, 25.233562, 140.17714, 25.56393, 142.80263, 25.88028, 147.61148, 26.45971, 151.67575, 26.94942, 154.80928, 27.326984, 157.53947, 27.655952, 158.16083, 30.334797, 158.87396, 33.40938, 159.79892, 37.397205, 160.89337, 42.115627, 161.49088, 44.691734, 162.11487, 47.381996, 162.76006, 50.16358, 163.42113, 53.013657, 164.09277, 55.909393, 164.76974, 58.827965, 165.44669, 61.746536, 166.11835, 64.64228, 166.77942, 67.492355, 167.42459, 70.27394, 168.0486, 72.9642, 168.64612, 75.540306, 169.74054, 80.25873, 170.6655, 84.24655, 171.37865, 87.32114, 172, 89.999985)
 width = 8.0
 width_curve = SubResource("Curve_algeo")
 default_color = Color(0, 0, 0, 1)
@@ -574,7 +609,7 @@ top_level = true
 position = Vector2(126, 90)
 script = ExtResource("8_wj5t3")
 target = NodePath("../../StepTargetContainer/LegFront_R_Raycast/LegFront_R_StepTarget")
-adjacent = NodePath("../../LegFront_L/IkTarget")
+adjacent = NodePath("../../LegMid_R/IkTarget")
 
 [node name="LegMid_R" type="Node2D" parent="Legs" unique_id=2070321518 node_paths=PackedStringArray("root", "path")]
 script = ExtResource("1_c7em6")
@@ -585,7 +620,7 @@ path = NodePath("Path")
 curve = SubResource("Curve2D_algeo")
 
 [node name="Line" type="Line2D" parent="Legs/LegMid_R" unique_id=1972288281 node_paths=PackedStringArray("path")]
-points = PackedVector2Array(94.000244, 3.999897, 96.565216, 4.991507, 99.50911, 6.1296053, 103.327415, 7.605752, 107.84526, 9.352339, 110.31186, 10.305917, 112.887764, 11.301753, 115.55111, 12.331394, 118.28004, 13.386389, 121.05268, 14.458285, 123.84718, 15.538633, 126.641685, 16.61898, 129.41434, 17.69088, 132.14326, 18.745872, 134.80661, 19.775513, 137.3825, 20.771349, 139.8491, 21.724928, 144.36694, 23.471516, 148.18527, 24.947662, 151.12915, 26.08576, 153.69412, 27.07737, 153.19164, 29.781078, 152.61493, 32.884193, 151.86691, 36.909035, 150.98186, 41.671246, 150.49866, 44.27126, 149.99402, 46.98649, 149.47227, 49.793888, 148.93767, 52.670418, 148.3945, 55.593033, 147.84706, 58.538696, 147.29962, 61.484352, 146.75644, 64.40697, 146.22185, 67.28349, 145.7001, 70.0909, 145.19547, 72.80612, 144.71225, 75.40614, 143.82721, 80.16835, 143.0792, 84.19319, 142.50249, 87.29631, 142, 90.000015)
+points = PackedVector2Array(94.000244, 3.999897, 96.565216, 4.991504, 99.50911, 6.1295986, 103.32742, 7.6057405, 107.84527, 9.35232, 110.31187, 10.305897, 112.88777, 11.301729, 115.55112, 12.331367, 118.28004, 13.386358, 121.0527, 14.458251, 123.8472, 15.538595, 126.64171, 16.618938, 129.41435, 17.690834, 132.14328, 18.745823, 134.80663, 19.775461, 137.38252, 20.771294, 139.84914, 21.72487, 144.36697, 23.47145, 148.1853, 24.947592, 151.12918, 26.085686, 153.69415, 27.077293, 153.19167, 29.781004, 152.61496, 32.884125, 151.86694, 36.90897, 150.98189, 41.67119, 150.49867, 44.271202, 149.99405, 46.986435, 149.47229, 49.79384, 148.93768, 52.670372, 148.39453, 55.592995, 147.84708, 58.53866, 147.29962, 61.484314, 146.75647, 64.40694, 146.22186, 67.28347, 145.7001, 70.09087, 145.19548, 72.80611, 144.71227, 75.40612, 143.82721, 80.16834, 143.0792, 84.193184, 142.50249, 87.29631, 142, 90.000015)
 width = 8.0
 width_curve = SubResource("Curve_algeo")
 default_color = Color(0, 0, 0, 1)
@@ -597,7 +632,7 @@ top_level = true
 position = Vector2(96, 90)
 script = ExtResource("8_wj5t3")
 target = NodePath("../../StepTargetContainer/LegMid_R_Raycast/LegMid_R_StepTarget")
-adjacent = NodePath("../../LegMid_L/IkTarget")
+adjacent = NodePath("../../LegBack_R/IkTarget")
 
 [node name="LegBack_R" type="Node2D" parent="Legs" unique_id=1093080940 node_paths=PackedStringArray("root", "path")]
 script = ExtResource("1_c7em6")
@@ -608,7 +643,7 @@ path = NodePath("Path")
 curve = SubResource("Curve2D_algeo")
 
 [node name="Line" type="Line2D" parent="Legs/LegBack_R" unique_id=47002097 node_paths=PackedStringArray("path")]
-points = PackedVector2Array(94.000244, -9.000248, 95.901085, -7.012997, 98.08274, -4.7321773, 100.91241, -1.7738848, 104.260475, 1.7263838, 106.088425, 3.6374187, 107.997375, 5.6331367, 109.971115, 7.696603, 111.99346, 9.810877, 114.04822, 11.959025, 116.119156, 14.124113, 118.19011, 16.2892, 120.24485, 18.437347, 122.2672, 20.551624, 124.240944, 22.61509, 126.14989, 24.610806, 127.97783, 26.521841, 131.3259, 30.02211, 134.15558, 32.980404, 136.33722, 35.261223, 138.23807, 37.248474, 136.68097, 39.51514, 134.89383, 42.116657, 132.57587, 45.4909, 129.83324, 49.483326, 128.33586, 51.66306, 126.77211, 53.939384, 125.15529, 56.292984, 123.49866, 58.70454, 121.815475, 61.154728, 120.11903, 63.624237, 118.422585, 66.09374, 116.73941, 68.54394, 115.08276, 70.95549, 113.46594, 73.30909, 111.90221, 75.58542, 110.404816, 77.76515, 107.662186, 81.757576, 105.34422, 85.13182, 103.5571, 87.73334, 101.99999, 90)
+points = PackedVector2Array(94.000244, -9.000248, 95.901085, -7.0129976, 98.08273, -4.7321777, 100.91239, -1.7738858, 104.26047, 1.7263821, 106.08841, 3.6374164, 107.99735, 5.633135, 109.9711, 7.6966, 111.99344, 9.810875, 114.04819, 11.959024, 116.11913, 14.124109, 118.19008, 16.289194, 120.24481, 18.437344, 122.267166, 20.55162, 124.240906, 22.615086, 126.14986, 24.610802, 127.9778, 26.521835, 131.32587, 30.022106, 134.15553, 32.980396, 136.33717, 35.261215, 138.23802, 37.248466, 136.68091, 39.515133, 134.89378, 42.11665, 132.57584, 45.490894, 129.8332, 49.48332, 128.33582, 51.663055, 126.77208, 53.93938, 125.15526, 56.29298, 123.49863, 58.704536, 121.81546, 61.154724, 120.119, 63.624233, 118.42256, 66.09374, 116.73939, 68.54393, 115.08276, 70.95549, 113.46593, 73.30908, 111.90219, 75.58541, 110.4048, 77.76515, 107.662186, 81.75757, 105.34422, 85.13182, 103.55709, 87.73333, 101.99999, 90)
 width = 8.0
 width_curve = SubResource("Curve_algeo")
 default_color = Color(0, 0, 0, 1)
@@ -703,11 +738,34 @@ position = Vector2(0.36172104, 101.60645)
 rotation = 0.17453292
 scale = Vector2(1.0000001, 1.0000001)
 
-[node name="StepTargetContainer" type="Node2D" parent="." unique_id=1671564297]
-
 [node name="LookAtTarget" type="Marker2D" parent="." unique_id=1099013972]
 position = Vector2(0, 90)
 
-[node name="HeadRaycast" type="RayCast2D" parent="." unique_id=235074759]
-position = Vector2(0, -50)
-target_position = Vector2(0, 200)
+[node name="DetectionArea" type="Area2D" parent="." unique_id=62148976]
+collision_layer = 16
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="DetectionArea" unique_id=1833207202]
+position = Vector2(0, 30)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_wghsh")
+
+[node name="DetectionTimer" type="Timer" parent="." unique_id=1387826779]
+wait_time = 3.0
+one_shot = true
+
+[node name="ChaseEndTimer" type="Timer" parent="." unique_id=792775220]
+wait_time = 2.0
+one_shot = true
+
+[node name="ChaseWaitTimer" type="Timer" parent="." unique_id=1490055112]
+wait_time = 2.0
+one_shot = true
+
+[node name="PatrolWalkTimer" type="Timer" parent="." unique_id=1786585751]
+one_shot = true
+
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
+[connection signal="timeout" from="DetectionTimer" to="." method="_on_detection_timer_timeout"]
+[connection signal="timeout" from="ChaseEndTimer" to="." method="_on_chase_end_timer_timeout"]

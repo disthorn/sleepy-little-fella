@@ -15,8 +15,5 @@ func physics(delta: float) -> void:
 	super.physics(delta)
 
 	player.dir = round(signf(player.input.x))
-	player.velocity.x = lerpf(
-						player.velocity.x, 
-						player.input.x * player.stats.speed, 
-						smoothstep(0.0, 1.0, player.stats.accel * delta)
-						)
+	var weight = 1 - exp(-smoothstep(0.0, 1.0, player.stats.accel * delta))
+	player.velocity.x = lerpf(player.velocity.x, player.input.x * player.stats.speed, weight)
