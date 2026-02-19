@@ -225,17 +225,6 @@ modifications/4 = SubResource("SkeletonModification2DCCDIK_wj5t3")
 modifications/5 = SubResource("SkeletonModification2DCCDIK_wghsh")
 modifications/6 = SubResource("SkeletonModification2DLookAt_txxy0")
 
-[sub_resource type="Gradient" id="Gradient_wghsh"]
-offsets = PackedFloat32Array(0, 0.5179704)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_1byya"]
-gradient = SubResource("Gradient_wghsh")
-use_hdr = true
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 1)
-
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1byya"]
 radius = 95.66
 height = 249.72
@@ -480,11 +469,6 @@ offset = Vector2(0, -70)
 z_index = 2
 position = Vector2(0, -64)
 texture = ExtResource("3_evcmw")
-
-[node name="PointLight2D" type="PointLight2D" parent="Body/Head/Eyes" unique_id=1306195712]
-position = Vector2(-56.666664, 63.33333)
-texture = SubResource("GradientTexture2D_1byya")
-texture_scale = 3.62
 
 [node name="HeadRayCastL" type="RayCast2D" parent="Body/Head" unique_id=1378130881]
 position = Vector2(-83.33334, -39.999992)

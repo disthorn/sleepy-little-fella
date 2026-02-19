@@ -1,20 +1,24 @@
 [gd_scene format=3 uid="uid://bu1cgw7psk1vf"]
 
 [ext_resource type="Script" uid="uid://bcip2wsgt4kx2" path="res://src/player/player.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://170dlgr5mqa5" path="res://assets/art/player/body_m.png" id="2_dqkch"]
+[ext_resource type="Texture2D" uid="uid://1jk8nygqc0hm" path="res://assets/art/player/head.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://kk2lxt6t7rct" path="res://assets/art/player/arm_l.png" id="2_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://dmnun5n8vhkhc" path="res://assets/art/player/farm_l.png" id="3_fjrip"]
+[ext_resource type="Texture2D" uid="uid://5crknbswaond" path="res://assets/art/player/body_b.png" id="3_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://dcoxkxa0l784d" path="res://assets/art/player/arm_r.png" id="7_smehm"]
+[ext_resource type="Texture2D" uid="uid://cfxrthgeevmsb" path="res://assets/art/player/farm_r.png" id="8_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://cvb6b2itpg076" path="res://assets/art/player/leg_r.png" id="9_3v2ag"]
+[ext_resource type="Texture2D" uid="uid://dlytm1r8j6nwl" path="res://assets/art/player/leg_l.png" id="9_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://cekou6fh4qsl5" path="res://assets/art/player/foot_r.png" id="10_jej6c"]
+[ext_resource type="Texture2D" uid="uid://cn0t3ipbn6rel" path="res://assets/art/player/foot_l.png" id="10_y4r1p"]
+[ext_resource type="Texture2D" uid="uid://dpliucsbtdcso" path="res://assets/art/player/eyes.png" id="13_jej6c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u8vuu"]
-size = Vector2(16, 24)
+size = Vector2(24, 36)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3vyb7"]
-size = Vector2(16, 24)
-
-[sub_resource type="Gradient" id="Gradient_3vyb7"]
-colors = PackedColorArray(0.78431374, 0.78431374, 0.78431374, 1, 0.78775924, 0.78775924, 0.78775924, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_g2els"]
-gradient = SubResource("Gradient_3vyb7")
-width = 16
-height = 24
+size = Vector2(24, 36)
 
 [node name="Player" type="CharacterBody2D" unique_id=2016400039 groups=["player"]]
 collision_layer = 2
@@ -37,9 +41,6 @@ monitorable = false
 z_index = -1
 shape = SubResource("RectangleShape2D_3vyb7")
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1662320111]
-texture = SubResource("GradientTexture2D_g2els")
-
 [node name="Camera" type="Camera2D" parent="." unique_id=1837879426]
 process_callback = 0
 limit_smoothed = true
@@ -60,3 +61,86 @@ one_shot = true
 [node name="BufferTimer" type="Timer" parent="." unique_id=106149543]
 wait_time = 0.1
 one_shot = true
+
+[node name="Sprite" type="Node2D" parent="." unique_id=798409946]
+
+[node name="LegL" type="Node2D" parent="Sprite" unique_id=1931768642]
+
+[node name="LegL" type="Sprite2D" parent="Sprite/LegL" unique_id=984383261]
+position = Vector2(3.9999998, 8)
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("9_ur7pv")
+offset = Vector2(-133.33333, -266.66666)
+
+[node name="FootL" type="Sprite2D" parent="Sprite/LegL" unique_id=2121948792]
+position = Vector2(3.9999998, 12.999999)
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("10_y4r1p")
+offset = Vector2(-133.33333, -433.3333)
+
+[node name="ArmL" type="Node2D" parent="Sprite" unique_id=185687711]
+
+[node name="ArmL" type="Sprite2D" parent="Sprite/ArmL" unique_id=1548777519]
+position = Vector2(4.9999995, -3.9999995)
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("2_tuyoq")
+offset = Vector2(-166.66666, 166.66666)
+
+[node name="FarmL" type="Sprite2D" parent="Sprite/ArmL" unique_id=1494036442]
+position = Vector2(7, 2)
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("3_fjrip")
+offset = Vector2(-233.33336, -66.66667)
+
+[node name="Body" type="Node2D" parent="Sprite" unique_id=1819340877]
+
+[node name="BodyM" type="Sprite2D" parent="Sprite/Body" unique_id=382249286]
+position = Vector2(0, 4.9999995)
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("2_dqkch")
+offset = Vector2(0, -166.66666)
+
+[node name="BodyB" type="Sprite2D" parent="Sprite/Body" unique_id=477815428]
+position = Vector2(0, 9)
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("3_qlg0r")
+offset = Vector2(0, -300)
+
+[node name="Head" type="Sprite2D" parent="Sprite/Body" unique_id=1036717475]
+position = Vector2(0, -0.99999994)
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("2_g2els")
+offset = Vector2(0, 33.333332)
+
+[node name="LegR" type="Node2D" parent="Sprite" unique_id=175346705]
+
+[node name="LegR" type="Sprite2D" parent="Sprite/LegR" unique_id=533800533]
+position = Vector2(-2.9999993, 9)
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("9_3v2ag")
+offset = Vector2(99.999985, -300)
+
+[node name="FootR" type="Sprite2D" parent="Sprite/LegR" unique_id=1617762782]
+position = Vector2(-2.9999993, 13)
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("10_jej6c")
+offset = Vector2(99.999985, -433.33334)
+
+[node name="ArmR" type="Node2D" parent="Sprite" unique_id=2051467195]
+
+[node name="ArmR" type="Sprite2D" parent="Sprite/ArmR" unique_id=1042981762]
+position = Vector2(-5, -3.9999998)
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("7_smehm")
+offset = Vector2(166.66667, 166.66666)
+
+[node name="FarmR" type="Sprite2D" parent="Sprite/ArmR" unique_id=1747247207]
+position = Vector2(-7, 3)
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("8_ur7pv")
+offset = Vector2(233.33334, -100)
+
+[node name="Eyes" type="Sprite2D" parent="Sprite" unique_id=979985432]
+position = Vector2(1.9999999, -0.99999994)
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("13_jej6c")

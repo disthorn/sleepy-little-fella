@@ -8,6 +8,9 @@ func _init(_sm: SpiderStateMachine) -> void:
 func enter() -> void:
 	super.enter()
 
+	spider.hurt_area.monitoring = true
+	spider.hurt_area.monitorable = true
+
 	var pos = spider.global_position
 	var up_target = pos - spider.transform.y * 20.0
 	var down_target: Vector2
@@ -29,3 +32,9 @@ func resolve(delta: float) -> void:
 
 	var weight = 1 - exp(-smoothstep(0.0, 1.0, 30.0 * delta))
 	spider.look_at_target.position = spider.look_at_target.position.lerp(spider.look_at_target_default, weight)
+
+func exit() -> void:
+	super.exit()
+
+	spider.hurt_area.monitoring = false
+	spider.hurt_area.monitorable = false

@@ -22,6 +22,8 @@ var player: CharacterBody2D
 @onready var head_raycast_r: RayCast2D = $Body/Head/HeadRayCastR
 
 @onready var detection_area: Area2D = $DetectionArea
+@onready var hurt_area: Area2D = $Body/Head/HurtBox
+
 @onready var detection_timer: Timer = $DetectionTimer
 @onready var chase_end_timer: Timer = $ChaseEndTimer
 @onready var chase_wait_timer: Timer = $ChaseWaitTimer
