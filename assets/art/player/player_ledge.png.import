@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cn0t3ipbn6rel"
-path="res://.godot/imported/foot_l.png-b6b5bd29fdbf686f3052cede670ccbfc.ctex"
+uid="uid://b28ew33wcr8e6"
+path="res://.godot/imported/player_ledge.png-95d0d21b4d6c4be7675305e768841676.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/player/foot_l.png"
-dest_files=["res://.godot/imported/foot_l.png-b6b5bd29fdbf686f3052cede670ccbfc.ctex"]
+source_file="res://assets/art/player/player_ledge.png"
+dest_files=["res://.godot/imported/player_ledge.png-95d0d21b4d6c4be7675305e768841676.ctex"]
 
 [params]
 

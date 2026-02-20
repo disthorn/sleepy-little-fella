@@ -1,8 +1,6 @@
 class_name Player
 extends CharacterBody2D
 
-# TODO: Enemies take you to strange places
-
 var input: Vector2
 var sm: PlayerStateMachine
 
@@ -10,6 +8,9 @@ var sm: PlayerStateMachine
 @onready var collider: CollisionShape2D = $Collider
 @onready var buffer_timer: Timer = $BufferTimer
 @onready var coyote_timer: Timer = $CoyoteTimer
+
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+var anim_finished := false
 
 var stats: Stats = Stats.new()
 var ledge: LedgeTouch = LedgeTouch.new()
@@ -51,6 +52,12 @@ func _process(delta: float) -> void:
 		should_climb = false
 
 	sm.resolve(delta)
+
+	match dir:
+		-1:
+			anim.flip_h = true
+		1:
+			anim.flip_h = false
 
 func _physics_process(delta: float) -> void:
 	check_ledge()
@@ -113,7 +120,7 @@ func get_ledge_pos() -> Vector2:
 		if i > 50.0:
 			break
 		var from = position + Vector2(0.0, -4.0 - i)
-		var to = position + Vector2(dir * 32.0, -4.0 - i)
+		var to = position + Vector2(dir * 9.0, -4.0 - i)
 		var result = get_world_2d().direct_space_state.intersect_ray(
 			PhysicsRayQueryParameters2D.create(from, to, 1, [get_rid()]))
 		if result.is_empty() || result.get("normal").abs().x != 1.0:
@@ -166,8 +173,23 @@ class Stats:
 	var air_accel := 10.0
 	var decel := 20.0
 
-	var max_jump_height := 24.0
+	var max_jump_height := 32.0
 	var min_jump_height := 4.0
-	var jump_time := 0.3
+	var jump_time := 0.35
 
 	var climb_speed := 20.0
+
+
+func _on_animated_sprite_2d_frame_changed() -> void:
+	if anim.animation == "jump":
+		if anim.frame == 2:
+			if curr_y_vel < 10.0:
+				anim.speed_scale = 0.0
+				anim.frame = 2
+
+
+func _on_animated_sprite_2d_animation_finished() -> void:
+	anim_finished = true
+
+func _on_animated_sprite_2d_animation_changed() -> void:
+	anim_finished = false

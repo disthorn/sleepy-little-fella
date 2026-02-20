@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmnun5n8vhkhc"
-path="res://.godot/imported/farm_l.png-e5ac209740ce4fc145cc94ea7ffe5fa9.ctex"
+uid="uid://c1ak17f3ol5hm"
+path="res://.godot/imported/player_run.png-ca7d1f62a20b25cbd1b27961c6724fef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/player/farm_l.png"
-dest_files=["res://.godot/imported/farm_l.png-e5ac209740ce4fc145cc94ea7ffe5fa9.ctex"]
+source_file="res://assets/art/player/player_run.png"
+dest_files=["res://.godot/imported/player_run.png-ca7d1f62a20b25cbd1b27961c6724fef.ctex"]
 
 [params]
 

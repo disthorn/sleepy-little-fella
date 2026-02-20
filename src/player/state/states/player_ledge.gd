@@ -21,6 +21,8 @@ func enter() -> void:
 	ledge_pos = l
 	player.position = ledge_pos.round()
 
+	player.anim.play("ledge")
+
 func resolve(delta: float) -> void:
 	super.resolve(delta)
 

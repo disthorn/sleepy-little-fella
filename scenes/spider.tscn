@@ -19,8 +19,8 @@ joint_data/0/bone_index = 1
 joint_data/0/bone2d_node = NodePath("Root/LegFront_L")
 joint_data/0/rotate_from_joint = false
 joint_data/0/enable_constraint = true
-joint_data/0/constraint_angle_min = -49.999996
-joint_data/0/constraint_angle_max = 79.99999
+joint_data/0/constraint_angle_min = -49.999992
+joint_data/0/constraint_angle_max = 79.99998
 joint_data/0/constraint_angle_invert = false
 joint_data/0/constraint_in_localspace = true
 joint_data/0/editor_draw_gizmo = false
@@ -52,7 +52,7 @@ joint_data/0/bone2d_node = NodePath("Root/LegMid_L")
 joint_data/0/rotate_from_joint = false
 joint_data/0/enable_constraint = true
 joint_data/0/constraint_angle_min = -45.0
-joint_data/0/constraint_angle_max = 99.99999
+joint_data/0/constraint_angle_max = 99.999985
 joint_data/0/constraint_angle_invert = false
 joint_data/0/constraint_in_localspace = true
 joint_data/0/editor_draw_gizmo = false
@@ -84,7 +84,7 @@ joint_data/0/bone2d_node = NodePath("Root/LegBack_L")
 joint_data/0/rotate_from_joint = false
 joint_data/0/enable_constraint = true
 joint_data/0/constraint_angle_min = -45.0
-joint_data/0/constraint_angle_max = 99.99999
+joint_data/0/constraint_angle_max = 99.999985
 joint_data/0/constraint_angle_invert = false
 joint_data/0/constraint_in_localspace = true
 joint_data/0/editor_draw_gizmo = false
@@ -115,7 +115,7 @@ joint_data/0/bone_index = 10
 joint_data/0/bone2d_node = NodePath("Root/LegFront_R")
 joint_data/0/rotate_from_joint = false
 joint_data/0/enable_constraint = true
-joint_data/0/constraint_angle_min = 99.99999
+joint_data/0/constraint_angle_min = 99.999985
 joint_data/0/constraint_angle_max = -130.0
 joint_data/0/constraint_angle_invert = true
 joint_data/0/constraint_in_localspace = true
@@ -147,7 +147,7 @@ joint_data/0/bone_index = 13
 joint_data/0/bone2d_node = NodePath("Root/LegMid_R")
 joint_data/0/rotate_from_joint = false
 joint_data/0/enable_constraint = true
-joint_data/0/constraint_angle_min = 79.99999
+joint_data/0/constraint_angle_min = 79.99998
 joint_data/0/constraint_angle_max = -130.0
 joint_data/0/constraint_angle_invert = true
 joint_data/0/constraint_in_localspace = true
@@ -179,7 +179,7 @@ joint_data/0/bone_index = 16
 joint_data/0/bone2d_node = NodePath("Root/LegBack_R")
 joint_data/0/rotate_from_joint = false
 joint_data/0/enable_constraint = true
-joint_data/0/constraint_angle_min = 79.99999
+joint_data/0/constraint_angle_min = 79.99998
 joint_data/0/constraint_angle_max = -135.0
 joint_data/0/constraint_angle_invert = true
 joint_data/0/constraint_in_localspace = true
@@ -236,7 +236,7 @@ _data = {
 point_count = 3
 
 [sub_resource type="Curve" id="Curve_algeo"]
-_data = [Vector2(0, 1), 0.0, -0.19109319, 0, 0, Vector2(1, 0.18189657), -1.6023312, 0.0, 0, 0]
+_data = [Vector2(0, 1), 0.0, -0.19109319, 0, 0, Vector2(1, 0.38338095), -1.6023312, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_algeo"]
@@ -305,7 +305,7 @@ metadata/_local_pose_override_enabled_ = true
 [node name="LegMid_L2" type="Bone2D" parent="Skeleton/Root/LegMid_L" unique_id=1584386516]
 position = Vector2(64.00074, -0.00035762787)
 rotation = -1.4311537
-scale = Vector2(0.99999714, 0.99999714)
+scale = Vector2(0.999997, 0.999997)
 rest = Transform2D(0.13918889, -0.990263, 0.990263, 0.13918889, 64.00074, -0.00035762787)
 auto_calculate_length_and_angle = false
 length = 64.0
@@ -336,7 +336,7 @@ metadata/_local_pose_override_enabled_ = true
 [node name="LegBack_L2" type="Bone2D" parent="Skeleton/Root/LegBack_L" unique_id=178920608]
 position = Vector2(64.0013, -0.00034332275)
 rotation = -1.3651063
-scale = Vector2(0.9999998, 0.9999998)
+scale = Vector2(0.9999997, 0.9999997)
 rest = Transform2D(0.20424262, -0.97892016, 0.97892016, 0.20424262, 64.0013, -0.00034332275)
 auto_calculate_length_and_angle = false
 length = 64.0
@@ -451,6 +451,9 @@ metadata/_local_pose_override_enabled_ = true
 position = Vector2(0, 5)
 scale = Vector2(0.99999887, 0.99999887)
 rest = Transform2D(0.99999887, 0, 0, 0.99999887, 0, 5)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
 metadata/_local_pose_override_enabled_ = true
 
 [node name="Body" type="Node2D" parent="." unique_id=357762626 node_paths=PackedStringArray("root_bone", "head_bone")]
@@ -535,7 +538,7 @@ path = NodePath("Path")
 curve = SubResource("Curve2D_algeo")
 
 [node name="Line" type="Line2D" parent="Legs/LegMid_L" unique_id=905063124 node_paths=PackedStringArray("path")]
-points = PackedVector2Array(-6.0004272, 3.9998798, -8.551833, 5.0257974, -11.480153, 6.2032714, -15.278269, 7.7304897, -19.772224, 9.537504, -22.225779, 10.5240755, -24.788057, 11.554365, -27.437315, 12.61963, -30.15181, 13.711124, -32.909794, 14.8201065, -35.68952, 15.937832, -38.46925, 17.055557, -41.227234, 18.164541, -43.941727, 19.256035, -46.590984, 20.321299, -49.153267, 21.35159, -51.60682, 22.33816, -56.100777, 24.145172, -59.898888, 25.672392, -62.82721, 26.849865, -65.37862, 27.875784, -64.71781, 30.545183, -63.959396, 33.608925, -62.975708, 37.582687, -61.8118, 42.284473, -61.176346, 44.851494, -60.512726, 47.532272, -59.826584, 50.304047, -59.123543, 53.144073, -58.40924, 56.029602, -57.689304, 58.93788, -56.969368, 61.84616, -56.25507, 64.7317, -55.552025, 67.57172, -54.865883, 70.3435, -54.20227, 73.02428, -53.56681, 75.59129, -52.4029, 80.293076, -51.419212, 84.266846, -50.660793, 87.33058, -49.999992, 89.999985)
+points = PackedVector2Array(-6.0004272, 3.9998798, -8.551833, 5.0257974, -11.480151, 6.203272, -15.278267, 7.7304907, -19.77222, 9.537505, -22.225775, 10.524078, -24.788052, 11.554367, -27.43731, 12.619633, -30.151804, 13.711126, -32.90979, 14.82011, -35.689514, 15.937836, -38.469246, 17.055561, -41.227226, 18.164543, -43.94172, 19.256039, -46.590977, 20.321302, -49.15325, 21.351593, -51.60681, 22.338165, -56.10076, 24.14518, -59.898872, 25.672398, -62.827194, 26.849873, -65.3786, 27.875792, -64.717804, 30.545189, -63.95938, 33.608932, -62.975693, 37.582695, -61.81179, 42.284477, -61.17633, 44.851494, -60.51272, 47.532272, -59.826576, 50.304047, -59.123535, 53.144073, -58.409233, 56.0296, -57.6893, 58.93788, -56.969368, 61.846157, -56.255066, 64.73168, -55.55203, 67.57172, -54.865887, 70.34349, -54.20227, 73.02426, -53.566814, 75.591286, -52.40291, 80.29307, -51.419216, 84.26683, -50.660797, 87.330574, -50, 89.99997)
 width = 8.0
 width_curve = SubResource("Curve_algeo")
 default_color = Color(0, 0, 0, 1)
@@ -558,7 +561,7 @@ path = NodePath("Path")
 curve = SubResource("Curve2D_algeo")
 
 [node name="Line" type="Line2D" parent="Legs/LegBack_L" unique_id=763054689 node_paths=PackedStringArray("path")]
-points = PackedVector2Array(-2.0003204, -9.000195, -3.9011712, -7.0129714, -6.0828285, -4.732181, -8.912504, -1.7739279, -12.260593, 1.7262937, -14.088541, 3.6373034, -15.997493, 5.632995, -17.971245, 7.6964316, -19.993599, 9.81068, -22.048353, 11.958799, -24.119308, 14.1238575, -26.190264, 16.288916, -28.245018, 18.437035, -30.267372, 20.551281, -32.241127, 22.61472, -34.150078, 24.61041, -35.978024, 26.52142, -39.32611, 30.021645, -42.155792, 32.979897, -44.337444, 35.26069, -46.238297, 37.24791, -44.681183, 39.514603, -42.894043, 42.116142, -40.57606, 45.49043, -37.83342, 49.482895, -36.33602, 51.66265, -34.772274, 53.939003, -33.155445, 56.29263, -31.498796, 58.70421, -29.815609, 61.154427, -28.119152, 63.623962, -26.422697, 66.0935, -24.739508, 68.54372, -23.08286, 70.95529, -21.466028, 73.308914, -19.90228, 75.585266, -18.404884, 77.76503, -15.662241, 81.7575, -13.344263, 85.13178, -11.557121, 87.73332, -10.000008, 90.000015)
+points = PackedVector2Array(-2.0003204, -9.000195, -3.9011712, -7.0129714, -6.0828285, -4.732181, -8.912504, -1.7739279, -12.260593, 1.7262937, -14.088541, 3.6373034, -15.997493, 5.632995, -17.971245, 7.6964316, -19.993599, 9.81068, -22.048353, 11.958799, -24.119308, 14.1238575, -26.190264, 16.288916, -28.245018, 18.437035, -30.267372, 20.551281, -32.241127, 22.61472, -34.150078, 24.61041, -35.978024, 26.52142, -39.32611, 30.021645, -42.155792, 32.979897, -44.337444, 35.26069, -46.238297, 37.24791, -44.681183, 39.514603, -42.894043, 42.116142, -40.576065, 45.490425, -37.833424, 49.48289, -36.336025, 51.66265, -34.772278, 53.939, -33.155445, 56.292625, -31.498802, 58.704205, -29.815615, 61.15442, -28.119156, 63.623955, -26.422699, 66.09349, -24.739511, 68.5437, -23.082867, 70.955284, -21.466034, 73.30891, -19.902287, 75.58526, -18.40489, 77.765015, -15.662247, 81.757484, -13.344271, 85.13177, -11.557129, 87.73331, -10.000015, 90)
 width = 8.0
 width_curve = SubResource("Curve_algeo")
 default_color = Color(0, 0, 0, 1)

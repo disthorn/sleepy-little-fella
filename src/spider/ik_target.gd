@@ -1,9 +1,11 @@
-extends Marker2D
+class_name IkTarget
+extends Node2D
 
-@export var target: Marker2D
-var step_distance := 30.0
+@export var target: Node2D
+@export var step_distance := 30.0
+@export var time := 0.025
 
-@export var adjacent: Marker2D
+@export var adjacent: IkTarget
 
 var is_stepping := false
 
@@ -20,6 +22,6 @@ func step():
 	var half_way = (global_position + target_pos) * 0.5
 	
 	var tween = get_tree().create_tween()
-	tween.tween_property(self, "global_position", half_way, 0.025)
-	tween.tween_property(self, "global_position", target_pos, 0.025)
+	tween.tween_property(self, "global_position", half_way, time)
+	tween.tween_property(self, "global_position", target_pos, time)
 	tween.tween_callback(func(): is_stepping = false)

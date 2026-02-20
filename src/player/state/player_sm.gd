@@ -9,6 +9,7 @@ var idle: PlayerIdle
 var move: PlayerMove
 var in_air: PlayerInAir
 var jump: PlayerJump
+var land: PlayerLand
 var ledge: PlayerLedge
 var ledge_jump: PlayerLedgeJump
 var climb: PlayerClimb
@@ -21,6 +22,7 @@ func _init(_player: Player) -> void:
 	move = PlayerMove.new(self)
 	in_air = PlayerInAir.new(self)
 	jump = PlayerJump.new(self)
+	land = PlayerLand.new(self)
 	ledge = PlayerLedge.new(self)
 	ledge_jump = PlayerLedgeJump.new(self)
 	climb = PlayerClimb.new(self)
