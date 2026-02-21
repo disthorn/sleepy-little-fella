@@ -6,6 +6,14 @@ func _init(_sm: PlayerStateMachine) -> void:
 	name = 'Jump'
 
 func enter() -> void:
+	super.enter()
+	player.audio.play_jump()
+
+	var node: GPUParticles2D = player.jump_dust.instantiate()
+	player.add_child(node)
+	node.global_position = player.global_position
+	node.emitting = true
+	
 	player.coyote_timer.stop()
 	player.curr_y_vel = -player.max_jump_vel
 

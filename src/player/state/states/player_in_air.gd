@@ -16,6 +16,7 @@ func enter() -> void:
 func exit() -> void:
 	player.anim.speed_scale = 1.0
 
+
 func resolve(delta: float) -> void:
 	super.resolve(delta)
 
@@ -31,6 +32,11 @@ func resolve(delta: float) -> void:
 	if player.coyote_timer.time_left > 0.0 && Input.is_action_just_pressed("jump"):
 		sm.change_state(sm.jump)
 	elif player.is_on_floor() && player.curr_y_vel >= 0.0:
+		var node: GPUParticles2D = player.jump_dust.instantiate()
+		player.add_child(node)
+		node.global_position = player.global_position
+		node.emitting = true
+
 		if player.input.x != 0.0:
 			sm.change_state(sm.move)
 		else:
@@ -40,7 +46,7 @@ func resolve(delta: float) -> void:
 			if signf(player.input.x) == player.dir:
 				sm.change_state(sm.ledge)
 	elif Input.is_action_just_released("jump"):
-		if sm.last_state.name == "Jump":
+		if sm.last_state.name == "Jump" || sm.last_state.name == "LedgeJump":
 			if player.curr_y_vel < player.min_jump_vel && player.curr_y_vel < 0.01:
 				player.curr_y_vel = max(player.curr_y_vel, -player.min_jump_vel)
 	elif player.should_climb:

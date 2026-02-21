@@ -8,6 +8,10 @@
 
 config_version=5
 
+[Fmod]
+
+General/banks_path="res://assets/audio/Desktop/"
+
 [application]
 
 config/name="brack15"
@@ -30,6 +34,9 @@ window/vsync/vsync_mode=0
 [global_group]
 
 player=""
+background_tiles=""
+foreground_tiles=""
+music=""
 
 [input]
 

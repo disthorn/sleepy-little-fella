@@ -4,13 +4,20 @@ extends CharacterBody2D
 var input: Vector2
 var sm: PlayerStateMachine
 
+@export var foot_dust: PackedScene
+@export var jump_dust: PackedScene
+
 @onready var climb_area: Area2D = $ClimbArea
 @onready var collider: CollisionShape2D = $Collider
 @onready var buffer_timer: Timer = $BufferTimer
 @onready var coyote_timer: Timer = $CoyoteTimer
 
+@onready var foot_pos: Node2D = $FootPos
+
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 var anim_finished := false
+
+@onready var audio: PlayerAudio = $Audio
 
 var stats: Stats = Stats.new()
 var ledge: LedgeTouch = LedgeTouch.new()
@@ -25,8 +32,12 @@ var curr_y_vel: float
 
 var should_climb := false
 
+signal climb_step
+
 func _ready() -> void:
 	sm = PlayerStateMachine.new(self)
+
+	warmup_particles()
 
 	gravity = 2.0 * stats.max_jump_height / pow(stats.jump_time, 2.0);
 	max_jump_vel = 2.0 * stats.max_jump_height / stats.jump_time;
@@ -113,14 +124,14 @@ func get_ledge_result(result: Dictionary, i: int) -> void:
 
 func get_ledge_pos() -> Vector2:
 	var pos = Vector2.INF
-	var offset = Vector2(dir * -8.0, 12.0)
+	var offset = Vector2(dir * -6.0, 12.0)
 
 	var i = 0.0
 	while true:
 		if i > 50.0:
 			break
 		var from = position + Vector2(0.0, -4.0 - i)
-		var to = position + Vector2(dir * 9.0, -4.0 - i)
+		var to = position + Vector2(dir * 7.0, -4.0 - i)
 		var result = get_world_2d().direct_space_state.intersect_ray(
 			PhysicsRayQueryParameters2D.create(from, to, 1, [get_rid()]))
 		if result.is_empty() || result.get("normal").abs().x != 1.0:
@@ -186,6 +197,9 @@ func _on_animated_sprite_2d_frame_changed() -> void:
 			if curr_y_vel < 10.0:
 				anim.speed_scale = 0.0
 				anim.frame = 2
+	elif anim.animation == "run":
+		if anim.frame == 1 || anim.frame == 7:
+			step()
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:
@@ -193,3 +207,34 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 
 func _on_animated_sprite_2d_animation_changed() -> void:
 	anim_finished = false
+
+func _on_l_hand_stepped() -> void:
+	climb_step.emit()
+	
+func _on_r_hand_stepped() -> void:
+	climb_step.emit()
+
+func step():
+	audio.play_footstep()
+
+	var node: GPUParticles2D = foot_dust.instantiate()
+	add_child(node)
+	node.global_position = global_position + Vector2(foot_pos.position.x * dir, foot_pos.position.y)
+
+	var result = get_world_2d().direct_space_state.intersect_ray(
+		PhysicsRayQueryParameters2D.create(node.global_position - Vector2(0.0, 2.0), node.global_position + Vector2(0.0, 50.0), 1, [get_rid()]))
+	if result:
+		node.global_position = result.get("position")
+
+	node.emitting = true
+
+func warmup_particles():
+	var a: GPUParticles2D = foot_dust.instantiate()
+	add_child(a)
+	a.global_position = Vector2(8000.0, 8000.0)
+	a.emitting = true
+
+	var b: GPUParticles2D = jump_dust.instantiate()
+	add_child(b)
+	b.global_position = Vector2(8000.0, 8000.0)
+	b.emitting = true

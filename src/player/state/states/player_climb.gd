@@ -4,7 +4,7 @@ class_name PlayerClimb
 var stopped := true
 var tween: Tween
 
-var hands: Node2D
+var hands: PlayerHands
 var targets: Node2D
 
 func _init(_sm: PlayerStateMachine) -> void:
@@ -16,22 +16,23 @@ func _init(_sm: PlayerStateMachine) -> void:
 func enter() -> void:
 	super.enter()
 
+	hands.slide = false
+	player.climb_step.connect(step)
+
 	player.anim.offset.y = 4.0
 
-	hands.global_position = player.global_position
-	hands.visible = true
-	if abs(player.input.normalized().y) >= 1 / sqrt(2.0):
-		player.anim.play("climb_side")
-	elif !player.input.is_zero_approx():
-		player.anim.play("climb_side")
-	else:
-		player.anim.play("climb_side")
-		player.anim.pause()
+	player.anim.play("climb_side")
 
 	stopped = true
 
 func exit() -> void:
+	super.exit()
+
+	hands.stop_climbing()
 	hands.visible = false
+	hands.process_mode = Node.PROCESS_MODE_DISABLED
+	player.climb_step.disconnect(step)
+	targets.global_position = player.global_position
 
 	player.anim.offset.y = 0.0
 
@@ -41,16 +42,18 @@ func exit() -> void:
 func resolve(delta: float) -> void:
 	super.resolve(delta)
 
+	player.dir = round(signf(player.input.x))
+
+	hands.input = player.input
+
 	if abs(player.input.y) == 1:
-		targets.global_position = player.global_position + Vector2(4.0 * signf(player.input.x), 8.0 * signf(player.input.y))
+		hands.horiz = false
+		targets.global_position = player.global_position + Vector2(8.0 * signf(player.input.x), 16.0 * signf(player.input.y))
 		player.anim.play("climb_side")
 	elif player.input != Vector2.ZERO:
-		targets.global_position = player.global_position + Vector2(8.0 * signf(player.input.x), 0.0)
-		player.dir = round(signf(player.input.x))
+		hands.horiz = true
+		targets.global_position = player.global_position + Vector2(10.0 * signf(player.input.x), 0.0)
 		player.anim.play("climb_side")
-	else:
-		targets.global_position = player.global_position
-		player.anim.pause()
 
 	if !player.should_climb:
 		if player.is_on_floor():
@@ -61,30 +64,16 @@ func resolve(delta: float) -> void:
 func physics(delta: float) -> void:
 	super.physics(delta)
 
-	# TODO: FIX THIS CODE
-	var i = 0
-	for hand: Node2D in hands.get_children():
-		var from = hand.global_position
-		var to = targets.get_child(i).global_position
-		var result = player.get_world_2d().direct_space_state.intersect_ray(
-			PhysicsRayQueryParameters2D.create(from, to, 1, [player.get_rid()]))
-		if result:
-			pass
-		i += 1
+	if player.input == Vector2.ZERO:
+		var weight = 1 - exp(-smoothstep(0.0, 1.0, player.stats.accel * delta))
+		player.velocity = lerp(player.velocity, Vector2.ZERO, weight)
+		stopped = true
 
+func step() -> void:
 	var norm_input = player.input.normalized()
 
-	if norm_input == Vector2.ZERO:
-		var weight = 1 - exp(-smoothstep(0.0, 1.0, player.stats.accel * delta))
-		player.velocity = lerp(player.velocity, norm_input * player.stats.climb_speed, weight)
-		stopped = true
-		return
-
-	if stopped:
-		stopped = false
-		tween = player.get_tree().create_tween()
-		tween.tween_property(player, "velocity", norm_input * player.stats.climb_speed, 0.1)
-		tween.tween_interval(0.6)
-		tween.tween_property(player, "velocity", Vector2.ZERO, 0.1)
-		tween.tween_callback(func (): stopped = true)
-		tween.play()
+	tween = player.get_tree().create_tween()
+	tween.tween_property(player, "velocity", norm_input * player.stats.climb_speed, 0.1)
+	tween.tween_interval(0.2)
+	tween.tween_property(player, "velocity", Vector2.ZERO, 0.1)
+	tween.play()

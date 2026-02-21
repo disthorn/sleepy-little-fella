@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://c7slgddcnqxar"]
 
 [ext_resource type="Script" uid="uid://bgmoub0woeuqb" path="res://src/game.gd" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://d2ywtvfinviw2" path="res://src/scene_manager.gd" id="2_lnu2h"]
+[ext_resource type="Script" uid="uid://u7ukcsjid53l" path="res://src/music_player.gd" id="2_yqjtg"]
+[ext_resource type="AudioStream" uid="uid://cw8wcamb4w4j6" path="res://assets/audio/Untitled.ogg" id="4_lbhrr"]
+[ext_resource type="AudioStream" uid="uid://b41sqao3hjyub" path="res://assets/audio/MainMenu.ogg" id="5_iywne"]
 
 [sub_resource type="Environment" id="Environment_uwrxv"]
 background_mode = 3
@@ -16,6 +20,22 @@ fog_density = 0.51
 
 [node name="Game" type="Node2D" unique_id=20213225]
 script = ExtResource("1_uwrxv")
+
+[node name="SceneManager" type="Node" parent="." unique_id=1427086484]
+script = ExtResource("2_lnu2h")
+
+[node name="MusicPlayer" type="Node" parent="." unique_id=1209076365]
+script = ExtResource("2_yqjtg")
+test1 = ExtResource("4_lbhrr")
+test2 = ExtResource("5_iywne")
+
+[node name="Music1" type="AudioStreamPlayer" parent="MusicPlayer" unique_id=588958395]
+volume_db = -80.0
+bus = &"Music"
+
+[node name="Music2" type="AudioStreamPlayer" parent="MusicPlayer" unique_id=238185798]
+volume_db = -80.0
+bus = &"Music"
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=933551151]
 offset_right = 40.0
@@ -40,3 +60,5 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.76877016, 0.91974986, 0.9223088, 1)
+
+[connection signal="scene_changed" from="SceneManager" to="MusicPlayer" method="_on_scene_changed"]

@@ -6,6 +6,9 @@ func _init(_sm: PlayerStateMachine) -> void:
 	name = 'LedgeJump'
 
 func enter() -> void:
+	super.enter()
+	player.audio.play_jump()
+
 	player.coyote_timer.stop()
 	player.curr_y_vel = -player.max_jump_vel
 
