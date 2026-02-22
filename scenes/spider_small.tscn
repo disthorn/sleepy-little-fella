@@ -1,0 +1,498 @@
+[gd_scene format=3 uid="uid://dw283skog1f6s"]
+
+[ext_resource type="Script" uid="uid://dlhi1g37rd43s" path="res://src/spider/spider_small.gd" id="1_yagoa"]
+[ext_resource type="Texture2D" uid="uid://7cn4l36yj6cu" path="res://assets/art/spider/spider_small_body.png" id="3_uiob7"]
+[ext_resource type="Script" uid="uid://bvp5cc6pp6jtu" path="res://src/spider/ik_target_small.gd" id="4_5q3hm"]
+[ext_resource type="Script" uid="uid://bwoxq1cdmn251" path="res://src/spider/step_target_container.gd" id="5_5q3hm"]
+[ext_resource type="Script" uid="uid://bv32i4uytu8mi" path="res://src/spider/step_ray.gd" id="6_ae10g"]
+[ext_resource type="Script" uid="uid://psxi1ureiugb" path="res://src/spider/spider_leg.gd" id="6_varqk"]
+[ext_resource type="Script" uid="uid://cwq3dvj3v8t0p" path="res://src/spider/spider_leg_line.gd" id="7_b237m"]
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_1va6s"]
+target_nodepath = NodePath("../Legs/LegFront_L/IkTarget")
+tip_nodepath = NodePath("Root/LegFront_L/LegFront_L2/LegFront_L3/Node2D")
+ccdik_data_chain_length = 3
+joint_data/0/bone_index = 1
+joint_data/0/bone2d_node = NodePath("Root/LegFront_L")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = true
+joint_data/0/constraint_angle_min = -49.999992
+joint_data/0/constraint_angle_max = 79.99998
+joint_data/0/constraint_angle_invert = false
+joint_data/0/constraint_in_localspace = true
+joint_data/0/editor_draw_gizmo = true
+joint_data/1/bone_index = 2
+joint_data/1/bone2d_node = NodePath("Root/LegFront_L/LegFront_L2")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = -169.04495
+joint_data/1/constraint_angle_max = 360.0
+joint_data/1/constraint_angle_invert = false
+joint_data/1/constraint_in_localspace = true
+joint_data/1/editor_draw_gizmo = true
+joint_data/2/bone_index = 3
+joint_data/2/bone2d_node = NodePath("Root/LegFront_L/LegFront_L2/LegFront_L3")
+joint_data/2/rotate_from_joint = true
+joint_data/2/enable_constraint = true
+joint_data/2/constraint_angle_min = 0.0
+joint_data/2/constraint_angle_max = 0.0
+joint_data/2/constraint_angle_invert = false
+joint_data/2/constraint_in_localspace = true
+joint_data/2/editor_draw_gizmo = true
+editor/draw_gizmo = false
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_yagoa"]
+target_nodepath = NodePath("../Legs/LegFront_R/IkTarget")
+tip_nodepath = NodePath("Root/LegFront_R/LegFront_R2/LegFront_R3/Node2D")
+ccdik_data_chain_length = 3
+joint_data/0/bone_index = 7
+joint_data/0/bone2d_node = NodePath("Root/LegFront_R")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = true
+joint_data/0/constraint_angle_min = 99.999985
+joint_data/0/constraint_angle_max = -130.0
+joint_data/0/constraint_angle_invert = true
+joint_data/0/constraint_in_localspace = true
+joint_data/0/editor_draw_gizmo = true
+joint_data/1/bone_index = 8
+joint_data/1/bone2d_node = NodePath("Root/LegFront_R/LegFront_R2")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = 169.04495
+joint_data/1/constraint_angle_max = 360.0
+joint_data/1/constraint_angle_invert = true
+joint_data/1/constraint_in_localspace = true
+joint_data/1/editor_draw_gizmo = true
+joint_data/2/bone_index = 9
+joint_data/2/bone2d_node = NodePath("Root/LegFront_R/LegFront_R2/LegFront_R3")
+joint_data/2/rotate_from_joint = true
+joint_data/2/enable_constraint = true
+joint_data/2/constraint_angle_min = 0.0
+joint_data/2/constraint_angle_max = 0.0
+joint_data/2/constraint_angle_invert = false
+joint_data/2/constraint_in_localspace = true
+joint_data/2/editor_draw_gizmo = true
+editor/draw_gizmo = false
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_uiob7"]
+target_nodepath = NodePath("../Legs/LegMid_L/IkTarget")
+tip_nodepath = NodePath("Root/LegMid_L/LegMid_L2/LegMid_L3/Node2D")
+ccdik_data_chain_length = 3
+joint_data/0/bone_index = 4
+joint_data/0/bone2d_node = NodePath("Root/LegMid_L")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = true
+joint_data/0/constraint_angle_min = -45.0
+joint_data/0/constraint_angle_max = 99.999985
+joint_data/0/constraint_angle_invert = false
+joint_data/0/constraint_in_localspace = true
+joint_data/0/editor_draw_gizmo = true
+joint_data/1/bone_index = 5
+joint_data/1/bone2d_node = NodePath("Root/LegMid_L/LegMid_L2")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = -169.04495
+joint_data/1/constraint_angle_max = 360.0
+joint_data/1/constraint_angle_invert = false
+joint_data/1/constraint_in_localspace = true
+joint_data/1/editor_draw_gizmo = true
+joint_data/2/bone_index = 6
+joint_data/2/bone2d_node = NodePath("Root/LegMid_L/LegMid_L2/LegMid_L3")
+joint_data/2/rotate_from_joint = true
+joint_data/2/enable_constraint = true
+joint_data/2/constraint_angle_min = 0.0
+joint_data/2/constraint_angle_max = 0.0
+joint_data/2/constraint_angle_invert = false
+joint_data/2/constraint_in_localspace = true
+joint_data/2/editor_draw_gizmo = true
+editor/draw_gizmo = false
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_5q3hm"]
+target_nodepath = NodePath("../Legs/LegMid_R/IkTarget")
+tip_nodepath = NodePath("Root/LegMid_R/LegMid_R2/LegMid_R3/Node2D")
+ccdik_data_chain_length = 3
+joint_data/0/bone_index = 10
+joint_data/0/bone2d_node = NodePath("Root/LegMid_R")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = true
+joint_data/0/constraint_angle_min = 79.99998
+joint_data/0/constraint_angle_max = -130.0
+joint_data/0/constraint_angle_invert = true
+joint_data/0/constraint_in_localspace = true
+joint_data/0/editor_draw_gizmo = true
+joint_data/1/bone_index = 11
+joint_data/1/bone2d_node = NodePath("Root/LegMid_R/LegMid_R2")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = 169.04495
+joint_data/1/constraint_angle_max = 360.0
+joint_data/1/constraint_angle_invert = true
+joint_data/1/constraint_in_localspace = true
+joint_data/1/editor_draw_gizmo = true
+joint_data/2/bone_index = 12
+joint_data/2/bone2d_node = NodePath("Root/LegMid_R/LegMid_R2/LegMid_R3")
+joint_data/2/rotate_from_joint = true
+joint_data/2/enable_constraint = true
+joint_data/2/constraint_angle_min = 0.0
+joint_data/2/constraint_angle_max = 0.0
+joint_data/2/constraint_angle_invert = false
+joint_data/2/constraint_in_localspace = true
+joint_data/2/editor_draw_gizmo = true
+editor/draw_gizmo = false
+
+[sub_resource type="SkeletonModificationStack2D" id="SkeletonModificationStack2D_ae10g"]
+enabled = true
+modification_count = 4
+modifications/0 = SubResource("SkeletonModification2DCCDIK_1va6s")
+modifications/1 = SubResource("SkeletonModification2DCCDIK_yagoa")
+modifications/2 = SubResource("SkeletonModification2DCCDIK_uiob7")
+modifications/3 = SubResource("SkeletonModification2DCCDIK_5q3hm")
+
+[sub_resource type="Curve2D" id="Curve2D_1va6s"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 8, 20, 0, 0, 0, 0, 36.95919, 6.3878098, 0, 0, 0, 0, 31.999996, 38.000008)
+}
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_yagoa"]
+_data = [Vector2(0, 1), 0.0, -0.19109319, 0, 0, Vector2(1, 0.38338095), -1.6023312, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_uiob7"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 6, 15, 0, 0, 0, 0, 37.934143, 12.969276, 0, 0, 0, 0, 18, 38)
+}
+point_count = 3
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cnns3"]
+radius = 26.666664
+height = 93.33333
+
+[node name="Spider" type="Node2D" unique_id=1822197852]
+script = ExtResource("1_yagoa")
+move_speed = 50.0
+
+[node name="Skeleton" type="Skeleton2D" parent="." unique_id=862316572]
+modulate = Color(1, 1, 1, 0.095000006)
+modification_stack = SubResource("SkeletonModificationStack2D_ae10g")
+
+[node name="Root" type="Bone2D" parent="Skeleton" unique_id=308089015]
+position = Vector2(0, 20)
+rest = Transform2D(1, 0, 0, 1, 0, 20)
+
+[node name="LegFront_L" type="Bone2D" parent="Skeleton/Root" unique_id=2004712438]
+position = Vector2(-8.000008, 0)
+rotation = 2.6062212
+scale = Vector2(0.99996525, 0.99996525)
+rest = Transform2D(-0.99392855, 0.109713174, -0.109713174, -0.99392855, -51.000286, -7.6293945e-06)
+auto_calculate_length_and_angle = false
+length = 32.0
+bone_angle = 0.0
+metadata/_local_pose_override_enabled_ = true
+
+[node name="LegFront_L2" type="Bone2D" parent="Skeleton/Root/LegFront_L" unique_id=927797543]
+position = Vector2(32, 0)
+scale = Vector2(0.99999964, 0.99999964)
+rest = Transform2D(0.2848228, -0.95858103, 0.95858103, 0.2848228, 64.00104, -4.005432e-05)
+auto_calculate_length_and_angle = false
+length = 32.0
+bone_angle = 0.29533634
+metadata/_local_pose_override_enabled_ = true
+
+[node name="LegFront_L3" type="Bone2D" parent="Skeleton/Root/LegFront_L/LegFront_L2" unique_id=623567365]
+position = Vector2(32, 0)
+scale = Vector2(1.0000229, 1.0000229)
+rest = Transform2D(1.000013, 0, 0, 1.000013, 64.001564, -0.00019073486)
+auto_calculate_length_and_angle = false
+length = 4.0
+bone_angle = 0.0
+metadata/_local_pose_override_enabled_ = true
+
+[node name="Node2D" type="Node2D" parent="Skeleton/Root/LegFront_L/LegFront_L2/LegFront_L3" unique_id=1593130872]
+
+[node name="LegMid_L" type="Bone2D" parent="Skeleton/Root" unique_id=543763233]
+position = Vector2(-6, -5)
+rotation = 2.8614755
+scale = Vector2(0.9999671, 0.9999671)
+rest = Transform2D(-0.9277755, 0.3730515, -0.3730515, -0.9277755, -52.000427, -16.00012)
+auto_calculate_length_and_angle = false
+length = 32.0
+bone_angle = 0.0
+metadata/_local_pose_override_enabled_ = true
+
+[node name="LegMid_L2" type="Bone2D" parent="Skeleton/Root/LegMid_L" unique_id=741263806]
+position = Vector2(32, 0)
+rotation = -1.2508252
+scale = Vector2(0.9999994, 0.9999994)
+rest = Transform2D(0.13918889, -0.990263, 0.990263, 0.13918889, 64.00074, -0.00035762787)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.29533634
+metadata/_local_pose_override_enabled_ = true
+
+[node name="LegMid_L3" type="Bone2D" parent="Skeleton/Root/LegMid_L/LegMid_L2" unique_id=912426745]
+position = Vector2(32, 0)
+scale = Vector2(1.0000187, 1.0000187)
+rest = Transform2D(1.0000165, 0, 0, 1.0000165, 64.00163, -0.00012207031)
+auto_calculate_length_and_angle = false
+length = 4.0
+bone_angle = 0.0
+metadata/_local_pose_override_enabled_ = true
+
+[node name="Node2D" type="Node2D" parent="Skeleton/Root/LegMid_L/LegMid_L2/LegMid_L3" unique_id=2065625020]
+
+[node name="LegFront_R" type="Bone2D" parent="Skeleton/Root" unique_id=97721563]
+position = Vector2(8, 0)
+rotation = 0.4782849
+scale = Vector2(0.9999641, 0.9999641)
+rest = Transform2D(0.9927846, 0.11963106, -0.11963106, 0.9927846, 48.000366, 0)
+auto_calculate_length_and_angle = false
+length = 32.0
+bone_angle = 0.0
+metadata/_local_pose_override_enabled_ = true
+
+[node name="LegFront_R2" type="Bone2D" parent="Skeleton/Root/LegFront_R" unique_id=140050951]
+position = Vector2(32, 0)
+scale = Vector2(1.0000004, 1.0000004)
+rest = Transform2D(0.3408574, 0.9401156, -0.9401156, 0.3408574, 64.00084, -0.00054073334)
+auto_calculate_length_and_angle = false
+length = 32.0
+bone_angle = 0.29533634
+metadata/_local_pose_override_enabled_ = true
+
+[node name="LegFront_R3" type="Bone2D" parent="Skeleton/Root/LegFront_R/LegFront_R2" unique_id=425859286]
+position = Vector2(32, 0)
+scale = Vector2(1.0000119, 1.0000119)
+rest = Transform2D(1.0000113, 0, 0, 1.0000113, 64.00122, -0.0006866455)
+auto_calculate_length_and_angle = false
+length = 4.0
+bone_angle = 0.0
+metadata/_local_pose_override_enabled_ = true
+
+[node name="Node2D" type="Node2D" parent="Skeleton/Root/LegFront_R/LegFront_R2/LegFront_R3" unique_id=549537391]
+
+[node name="LegMid_R" type="Bone2D" parent="Skeleton/Root" unique_id=215596469]
+position = Vector2(6, -5)
+rotation = 0.5276824
+scale = Vector2(0.9999634, 0.9999634)
+rest = Transform2D(0.93268895, 0.36058217, -0.36058217, 0.93268895, 48.00024, -16.000103)
+auto_calculate_length_and_angle = false
+length = 32.0
+bone_angle = 0.0
+metadata/_local_pose_override_enabled_ = true
+
+[node name="LegMid_R2" type="Bone2D" parent="Skeleton/Root/LegMid_R" unique_id=1557621697]
+position = Vector2(32, 0)
+rotation = 1.2508186
+scale = Vector2(0.9999994, 0.9999994)
+rest = Transform2D(0.18409984, 0.98290575, -0.98290575, 0.18409984, 64.00174, -0.0005264282)
+auto_calculate_length_and_angle = false
+length = 32.0
+bone_angle = 0.29533634
+metadata/_local_pose_override_enabled_ = true
+
+[node name="LegMid_R3" type="Bone2D" parent="Skeleton/Root/LegMid_R/LegMid_R2" unique_id=1400219422]
+position = Vector2(32, 0)
+scale = Vector2(1.0003983, 1.0003983)
+rest = Transform2D(1.000401, 0, 0, 1.000401, 64.00259, 0.00022125244)
+auto_calculate_length_and_angle = false
+length = 4.0
+bone_angle = 0.0
+metadata/_local_pose_override_enabled_ = true
+
+[node name="Node2D" type="Node2D" parent="Skeleton/Root/LegMid_R/LegMid_R2/LegMid_R3" unique_id=169233802]
+
+[node name="Legs" type="Node2D" parent="." unique_id=924007681]
+
+[node name="LegFront_L" type="Node2D" parent="Legs" unique_id=823196236 node_paths=PackedStringArray("root", "path")]
+script = ExtResource("6_varqk")
+root = NodePath("../../Skeleton/Root/LegFront_L")
+path = NodePath("Path")
+
+[node name="Path" type="Path2D" parent="Legs/LegFront_L" unique_id=1214987628]
+curve = SubResource("Curve2D_1va6s")
+
+[node name="Line" type="Line2D" parent="Legs/LegFront_L" unique_id=1245579182 node_paths=PackedStringArray("path")]
+points = PackedVector2Array(-8.000008, 20, -12.52488, 17.87307, -14.716615, 16.842836, -17.162874, 15.692965, -19.778816, 14.463333, -22.479599, 13.193822, -25.180382, 11.924311, -27.796322, 10.694678, -30.242584, 9.544806, -32.43432, 8.514574, -36.95919, 6.387643, -36.184322, 11.327072, -35.80899, 13.71961, -35.390076, 16.38999, -34.942104, 19.245598, -34.479607, 22.193819, -34.017105, 25.142042, -33.56913, 27.997646, -33.150215, 30.66803, -32.77489, 33.060566, -32.00002, 37.999996)
+width = 4.0
+width_curve = SubResource("Curve_yagoa")
+default_color = Color(0, 0, 0, 1)
+script = ExtResource("7_b237m")
+path = NodePath("../Path")
+
+[node name="IkTarget" type="Marker2D" parent="Legs/LegFront_L" unique_id=1693852044 node_paths=PackedStringArray("target", "adjacent", "opposite")]
+top_level = true
+position = Vector2(-32, 38)
+script = ExtResource("4_5q3hm")
+target = NodePath("../../StepTargetContainer/LegFront_L_Raycast/LegFront_L_StepTarget")
+step_distance = 8.0
+time = 0.05
+adjacent = NodePath("../../LegMid_L/IkTarget")
+opposite = NodePath("../../LegMid_R/IkTarget")
+
+[node name="LegMid_L" type="Node2D" parent="Legs" unique_id=1720034436 node_paths=PackedStringArray("root", "path")]
+script = ExtResource("6_varqk")
+root = NodePath("../../Skeleton/Root/LegMid_L")
+path = NodePath("Path")
+
+[node name="Path" type="Path2D" parent="Legs/LegMid_L" unique_id=644737934]
+curve = SubResource("Curve2D_uiob7")
+
+[node name="Line" type="Line2D" parent="Legs/LegMid_L" unique_id=1388062405 node_paths=PackedStringArray("path")]
+points = PackedVector2Array(-6, 15, -10.989756, 14.682676, -13.406668, 14.528973, -16.104254, 14.357421, -18.988956, 14.173969, -21.967216, 13.984566, -24.945477, 13.795163, -27.830181, 13.6117115, -30.527767, 13.440159, -32.94468, 13.286455, -37.934433, 12.969131, -34.81968, 16.880203, -33.310974, 18.77463, -31.62706, 20.889053, -29.826342, 23.15014, -27.967222, 25.484562, -26.108107, 27.818981, -24.307388, 30.08007, -22.623474, 32.194492, -21.114767, 34.08892, -18.000013, 37.999992)
+width = 4.0
+width_curve = SubResource("Curve_yagoa")
+default_color = Color(0, 0, 0, 1)
+script = ExtResource("7_b237m")
+path = NodePath("../Path")
+
+[node name="IkTarget" type="Marker2D" parent="Legs/LegMid_L" unique_id=1907999817 node_paths=PackedStringArray("target", "adjacent", "opposite")]
+top_level = true
+position = Vector2(-18, 38)
+script = ExtResource("4_5q3hm")
+target = NodePath("../../StepTargetContainer/LegMid_L_Raycast/LegMid_L_StepTarget")
+step_distance = 8.0
+time = 0.05
+adjacent = NodePath("../../LegMid_R/IkTarget")
+opposite = NodePath("../../LegFront_R/IkTarget")
+
+[node name="LegFront_R" type="Node2D" parent="Legs" unique_id=1064174538 node_paths=PackedStringArray("root", "path")]
+script = ExtResource("6_varqk")
+root = NodePath("../../Skeleton/Root/LegFront_R")
+path = NodePath("Path")
+
+[node name="Path" type="Path2D" parent="Legs/LegFront_R" unique_id=1019880196]
+curve = SubResource("Curve2D_1va6s")
+
+[node name="Line" type="Line2D" parent="Legs/LegFront_R" unique_id=962364682 node_paths=PackedStringArray("path")]
+points = PackedVector2Array(8, 20, 12.524873, 17.873095, 14.716609, 16.842876, 17.162868, 15.693018, 19.77881, 14.463401, 22.479595, 13.193905, 25.180378, 11.924409, 27.796322, 10.694792, 30.24258, 9.544934, 32.43432, 8.514714, 36.95919, 6.3878098, 36.18432, 11.327215, 35.808987, 13.71974, 35.39007, 16.390106, 34.942093, 19.2457, 34.47959, 22.193909, 34.01709, 25.142118, 33.569115, 27.997711, 33.1502, 30.66808, 32.77487, 33.0606, 31.999996, 38.000008)
+width = 4.0
+width_curve = SubResource("Curve_yagoa")
+default_color = Color(0, 0, 0, 1)
+script = ExtResource("7_b237m")
+path = NodePath("../Path")
+
+[node name="IkTarget" type="Marker2D" parent="Legs/LegFront_R" unique_id=2143898907 node_paths=PackedStringArray("target", "adjacent", "opposite")]
+top_level = true
+position = Vector2(32, 38)
+script = ExtResource("4_5q3hm")
+target = NodePath("../../StepTargetContainer/LegFront_R_Raycast/LegFront_R_StepTarget")
+step_distance = 8.0
+time = 0.05
+adjacent = NodePath("../../LegFront_L/IkTarget")
+opposite = NodePath("../../LegMid_L/IkTarget")
+
+[node name="LegMid_R" type="Node2D" parent="Legs" unique_id=2017081730 node_paths=PackedStringArray("root", "path")]
+script = ExtResource("6_varqk")
+root = NodePath("../../Skeleton/Root/LegMid_R")
+path = NodePath("Path")
+
+[node name="Path" type="Path2D" parent="Legs/LegMid_R" unique_id=539264405]
+curve = SubResource("Curve2D_uiob7")
+
+[node name="Line" type="Line2D" parent="Legs/LegMid_R" unique_id=1314900388 node_paths=PackedStringArray("path")]
+points = PackedVector2Array(6, 15, 10.98971, 14.6827, 13.406601, 14.529008, 16.104162, 14.357467, 18.988838, 14.1740265, 21.967072, 13.984638, 24.945305, 13.795249, 27.829983, 13.61181, 30.527542, 13.440269, 32.944435, 13.286577, 37.934143, 12.969276, 34.819435, 16.880327, 33.310745, 18.774742, 31.626858, 20.889153, 29.826164, 23.15023, 27.967072, 25.484638, 26.107979, 27.819046, 24.307287, 30.080122, 22.623398, 32.194534, 21.11471, 34.08895, 18, 38)
+width = 4.0
+width_curve = SubResource("Curve_yagoa")
+default_color = Color(0, 0, 0, 1)
+script = ExtResource("7_b237m")
+path = NodePath("../Path")
+
+[node name="IkTarget" type="Marker2D" parent="Legs/LegMid_R" unique_id=1873118382 node_paths=PackedStringArray("target", "adjacent", "opposite")]
+top_level = true
+position = Vector2(18, 38)
+script = ExtResource("4_5q3hm")
+target = NodePath("../../StepTargetContainer/LegMid_R_Raycast/LegMid_R_StepTarget")
+step_distance = 8.0
+time = 0.05
+adjacent = NodePath("../../LegFront_R/IkTarget")
+opposite = NodePath("../../LegFront_L/IkTarget")
+
+[node name="StepTargetContainer" type="Node2D" parent="Legs" unique_id=1888375522]
+script = ExtResource("5_5q3hm")
+offset = 15.0
+
+[node name="LegFront_L_Raycast" type="RayCast2D" parent="Legs/StepTargetContainer" unique_id=1349117461]
+position = Vector2(-13.999997, -62)
+rotation = 0.17453294
+scale = Vector2(0.99999994, 0.99999994)
+target_position = Vector2(0, 150)
+hit_from_inside = true
+script = ExtResource("6_ae10g")
+
+[node name="LegFront_L_StepTarget" type="Marker2D" parent="Legs/StepTargetContainer/LegFront_L_Raycast" unique_id=77739251]
+position = Vector2(-0.36173248, 101.606445)
+rotation = -0.17453292
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="LegMid_L_Raycast" type="RayCast2D" parent="Legs/StepTargetContainer" unique_id=2112819851]
+position = Vector2(3.8146973e-06, -62.000008)
+rotation = 0.17453294
+scale = Vector2(0.99999994, 0.99999994)
+target_position = Vector2(0, 150)
+hit_from_inside = true
+script = ExtResource("6_ae10g")
+
+[node name="LegMid_L_StepTarget" type="Marker2D" parent="Legs/StepTargetContainer/LegMid_L_Raycast" unique_id=1974943093]
+position = Vector2(-0.36171722, 101.60645)
+rotation = -0.17453292
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="LegFront_R_Raycast" type="RayCast2D" parent="Legs/StepTargetContainer" unique_id=1462430214]
+position = Vector2(13.9999695, -62.000004)
+rotation = -0.17453294
+scale = Vector2(0.99999994, 0.99999994)
+target_position = Vector2(0, 150)
+hit_from_inside = true
+script = ExtResource("6_ae10g")
+
+[node name="LegFront_R_StepTarget" type="Marker2D" parent="Legs/StepTargetContainer/LegFront_R_Raycast" unique_id=1487692848]
+position = Vector2(0.36173248, 101.606445)
+rotation = 0.17453292
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="LegMid_R_Raycast" type="RayCast2D" parent="Legs/StepTargetContainer" unique_id=1560086267]
+position = Vector2(-1.5258789e-05, -62.000008)
+rotation = -0.17453294
+scale = Vector2(0.99999994, 0.99999994)
+target_position = Vector2(0, 150)
+hit_from_inside = true
+script = ExtResource("6_ae10g")
+
+[node name="LegMid_R_StepTarget" type="Marker2D" parent="Legs/StepTargetContainer/LegMid_R_Raycast" unique_id=1868016196]
+position = Vector2(0.36171722, 101.60645)
+rotation = 0.17453292
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="Body" type="Node2D" parent="." unique_id=1048962981]
+scale = Vector2(0.3, 0.3)
+
+[node name="Body" type="Sprite2D" parent="Body" unique_id=596360734]
+position = Vector2(0, 66.666664)
+texture = ExtResource("3_uiob7")
+
+[node name="HurtBox" type="Area2D" parent="Body/Body" unique_id=154092082]
+position = Vector2(0, 1.9073486e-06)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/Body/HurtBox" unique_id=1973508154]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_cnns3")
+
+[node name="HeadRayCastL" type="RayCast2D" parent="Body/Body" unique_id=844575155]
+position = Vector2(-30.000008, -3.3333359)
+scale = Vector2(3, 3)
+target_position = Vector2(0, 120)
+hit_from_inside = true
+
+[node name="HeadRayCastR" type="RayCast2D" parent="Body/Body" unique_id=1882723217]
+position = Vector2(29.999998, -3.3333304)
+scale = Vector2(3, 3)
+target_position = Vector2(0, 120)
+hit_from_inside = true
+
+[node name="HeadRayCastM" type="RayCast2D" parent="Body/Body" unique_id=1645805503]
+position = Vector2(0, 16.666664)
+scale = Vector2(3, 3)
+target_position = Vector2(0, 100)

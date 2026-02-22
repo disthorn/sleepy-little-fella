@@ -8,8 +8,15 @@ func _init(_sm: SpiderStateMachine) -> void:
 	name = 'Alert'
 
 func enter() -> void:
+	if !spider:
+		return
+
 	is_waiting = true
 	await spider.get_tree().create_timer(2.0).timeout
+	
+	if !spider:
+		return
+	
 	is_waiting = false
 	spider.chase_wait_timer.start()
 

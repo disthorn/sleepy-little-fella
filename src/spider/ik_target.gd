@@ -4,6 +4,7 @@ extends Node2D
 @export var target: Node2D
 @export var step_distance := 30.0
 @export var time := 0.025
+@export var audio: AudioStreamPlayer
 
 @export var adjacent: IkTarget
 
@@ -25,3 +26,5 @@ func step():
 	tween.tween_property(self, "global_position", half_way, time)
 	tween.tween_property(self, "global_position", target_pos, time)
 	tween.tween_callback(func(): is_stepping = false)
+	if audio:
+		tween.tween_callback(func(): audio.play())

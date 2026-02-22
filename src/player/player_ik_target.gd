@@ -5,7 +5,7 @@ extends AnimatableBody2D
 @onready var ray: RayCast2D = $RayCast2D
 var time := 0.2
 
-var tile_map: TileMapLayer
+@onready var tile_map: TileMapLayer = get_tree().get_first_node_in_group("background_tiles")
 
 signal stepped
 
@@ -13,9 +13,6 @@ var is_stepping := false
 var can_step := true
 
 var is_climbing := false
-
-func _ready() -> void:
-	tile_map = get_tree().get_first_node_in_group("background_tiles")
 
 func step():
 	is_stepping = true
@@ -89,6 +86,8 @@ func slide(_delta: float) -> void:
 			return
 
 func is_on_wall(pos: Vector2) -> bool:
+	if !tile_map:
+		tile_map = get_tree().get_first_node_in_group("background_tiles")
 	var map_pos = tile_map.local_to_map(tile_map.to_local(pos))
 	var data = tile_map.get_cell_tile_data(map_pos)
 	if data:

@@ -6,6 +6,8 @@ func _init(_sm: PlayerStateMachine) -> void:
 	name = 'Idle'
 
 func enter() -> void:
+	super.enter()
+
 	player.anim.play("idle")
 
 func resolve(delta: float) -> void:

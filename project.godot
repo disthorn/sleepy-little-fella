@@ -21,7 +21,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Game="*uid://c7slgddcnqxar"
+Global="*uid://c7slgddcnqxar"
 
 [display]
 
@@ -37,6 +37,10 @@ player=""
 background_tiles=""
 foreground_tiles=""
 music=""
+midground_tiles=""
+passages=""
+black_overlay=""
+scene_manager=""
 
 [input]
 

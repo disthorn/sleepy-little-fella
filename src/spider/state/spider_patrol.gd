@@ -11,6 +11,9 @@ func _init(_sm: SpiderStateMachine) -> void:
 	name = 'Patrol'
 
 func enter() -> void:
+	if !spider:
+		return
+	
 	walk()
 
 func resolve(delta: float) -> void:

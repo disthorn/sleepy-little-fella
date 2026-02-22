@@ -101,7 +101,7 @@ func handle_gravity(delta: float) -> void:
 func check_ledge() -> void:
 	for i in range(2):
 		var from = position + Vector2(0.0, -12.0 + i * 4.0)
-		var to = position + Vector2(dir * 10.0, -12.0 + i * 4.0)
+		var to = position + Vector2(dir * 7.0, -12.0 + i * 4.0)
 		var result = get_world_2d().direct_space_state.intersect_ray(
 			PhysicsRayQueryParameters2D.create(from, to, 1, [get_rid()]))
 		get_ledge_result(result, i)
@@ -218,7 +218,7 @@ func step():
 	audio.play_footstep()
 
 	var node: GPUParticles2D = foot_dust.instantiate()
-	add_child(node)
+	get_node("InstParticles").add_child(node)
 	node.global_position = global_position + Vector2(foot_pos.position.x * dir, foot_pos.position.y)
 
 	var result = get_world_2d().direct_space_state.intersect_ray(
@@ -238,3 +238,7 @@ func warmup_particles():
 	add_child(b)
 	b.global_position = Vector2(8000.0, 8000.0)
 	b.emitting = true
+
+func clear_particles():
+	for node in get_node("InstParticles").get_children():
+		node.queue_free()

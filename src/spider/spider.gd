@@ -33,9 +33,13 @@ var player: CharacterBody2D
 
 var sm: SpiderStateMachine
 
+signal player_hit
+
 func _ready() -> void:
 	sm = SpiderStateMachine.new(self)
 	look_at_target_default = look_at_target.position
+	
+	player_hit.connect(get_tree().get_first_node_in_group("scene_manager").end_game)
 
 func _process(delta: float) -> void:
 	sm.resolve(delta)
@@ -92,3 +96,6 @@ func _on_detection_timer_timeout() -> void:
 func _on_chase_end_timer_timeout() -> void:
 	sm.change_state(sm.patrol)
 	pass
+
+func _on_hurt_box_body_entered(body: Node2D) -> void:
+	player_hit.emit()

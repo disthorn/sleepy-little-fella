@@ -10,6 +10,10 @@
 [ext_resource type="Script" uid="uid://bv32i4uytu8mi" path="res://src/spider/step_ray.gd" id="8_047qd"]
 [ext_resource type="Script" uid="uid://dc1g82srda7v8" path="res://src/spider/ik_target.gd" id="8_wj5t3"]
 [ext_resource type="Script" uid="uid://bwoxq1cdmn251" path="res://src/spider/step_target_container.gd" id="9_wghsh"]
+[ext_resource type="AudioStream" uid="uid://edoj17w5xtkh" path="res://assets/audio/spider1.wav" id="11_8qx0x"]
+[ext_resource type="AudioStream" uid="uid://chqa000iuqn7k" path="res://assets/audio/spider2.wav" id="12_oaama"]
+[ext_resource type="AudioStream" uid="uid://b3gyk7pjcxm6e" path="res://assets/audio/spider3.wav" id="13_aopah"]
+[ext_resource type="AudioStream" uid="uid://bjh0tfaecsekc" path="res://assets/audio/spider_bash.wav" id="14_oaama"]
 
 [sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_evcmw"]
 target_nodepath = NodePath("../Legs/LegFront_L/IkTarget")
@@ -246,8 +250,16 @@ _data = {
 point_count = 3
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wghsh"]
-radius = 91.76
-height = 374.29
+radius = 220.0
+height = 642.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_it4vu"]
+random_pitch = 1.2599211
+random_volume_offset_db = 2.0
+streams_count = 3
+stream_0/stream = ExtResource("11_8qx0x")
+stream_1/stream = ExtResource("12_oaama")
+stream_2/stream = ExtResource("13_aopah")
 
 [node name="Spider" type="Node2D" unique_id=1822197852]
 script = ExtResource("1_wdplg")
@@ -305,7 +317,7 @@ metadata/_local_pose_override_enabled_ = true
 [node name="LegMid_L2" type="Bone2D" parent="Skeleton/Root/LegMid_L" unique_id=1584386516]
 position = Vector2(64.00074, -0.00035762787)
 rotation = -1.4311537
-scale = Vector2(0.99999696, 0.99999696)
+scale = Vector2(0.9999969, 0.9999969)
 rest = Transform2D(0.13918889, -0.990263, 0.990263, 0.13918889, 64.00074, -0.00035762787)
 auto_calculate_length_and_angle = false
 length = 64.0
@@ -336,7 +348,7 @@ metadata/_local_pose_override_enabled_ = true
 [node name="LegBack_L2" type="Bone2D" parent="Skeleton/Root/LegBack_L" unique_id=178920608]
 position = Vector2(64.0013, -0.00034332275)
 rotation = -1.3651063
-scale = Vector2(0.99999964, 0.99999964)
+scale = Vector2(0.9999995, 0.9999995)
 rest = Transform2D(0.20424262, -0.97892016, 0.97892016, 0.20424262, 64.0013, -0.00034332275)
 auto_calculate_length_and_angle = false
 length = 64.0
@@ -522,11 +534,12 @@ default_color = Color(0, 0, 0, 1)
 script = ExtResource("2_algeo")
 path = NodePath("../Path")
 
-[node name="IkTarget" type="Marker2D" parent="Legs/LegFront_L" unique_id=1667548971 node_paths=PackedStringArray("target", "adjacent")]
+[node name="IkTarget" type="Marker2D" parent="Legs/LegFront_L" unique_id=1667548971 node_paths=PackedStringArray("target", "audio", "adjacent")]
 top_level = true
 position = Vector2(-126, 90)
 script = ExtResource("8_wj5t3")
 target = NodePath("../../StepTargetContainer/LegFront_L_Raycast/LegFront_L_StepTarget")
+audio = NodePath("../../../FootStepPlayer")
 adjacent = NodePath("../../LegFront_R/IkTarget")
 
 [node name="LegMid_L" type="Node2D" parent="Legs" unique_id=1412200586 node_paths=PackedStringArray("root", "path")]
@@ -538,18 +551,19 @@ path = NodePath("Path")
 curve = SubResource("Curve2D_algeo")
 
 [node name="Line" type="Line2D" parent="Legs/LegMid_L" unique_id=905063124 node_paths=PackedStringArray("path")]
-points = PackedVector2Array(-6.0004272, 3.9998798, -8.551833, 5.0257974, -11.480151, 6.203272, -15.278267, 7.7304907, -19.77222, 9.537505, -22.225775, 10.524078, -24.788052, 11.554367, -27.43731, 12.619633, -30.151804, 13.711126, -32.90979, 14.82011, -35.689514, 15.937836, -38.469246, 17.055561, -41.227226, 18.164543, -43.94172, 19.256039, -46.590977, 20.321302, -49.15325, 21.351593, -51.60681, 22.338165, -56.10076, 24.14518, -59.898872, 25.672398, -62.827194, 26.849873, -65.3786, 27.875792, -64.7178, 30.545189, -63.95938, 33.608932, -62.975693, 37.582695, -61.81179, 42.284477, -61.17633, 44.851498, -60.51272, 47.532272, -59.826576, 50.304047, -59.12353, 53.14408, -58.40923, 56.02961, -57.689297, 58.937885, -56.969364, 61.846165, -56.255062, 64.73169, -55.552025, 67.571724, -54.865883, 70.3435, -54.202263, 73.02428, -53.56681, 75.59129, -52.4029, 80.293076, -51.41921, 84.26684, -50.660793, 87.33058, -49.999992, 89.99998)
+points = PackedVector2Array(-6.0004272, 3.9998798, -8.551833, 5.0257974, -11.480153, 6.2032714, -15.278269, 7.7304897, -19.772224, 9.537504, -22.225779, 10.5240755, -24.788057, 11.554365, -27.437315, 12.61963, -30.15181, 13.711124, -32.909794, 14.8201065, -35.68952, 15.937832, -38.46925, 17.055557, -41.227234, 18.164541, -43.941727, 19.256035, -46.590984, 20.321299, -49.153267, 21.35159, -51.60682, 22.33816, -56.100777, 24.145172, -59.898888, 25.672392, -62.82721, 26.849865, -65.37862, 27.875784, -64.71781, 30.545181, -63.959396, 33.608925, -62.975708, 37.582687, -61.8118, 42.28447, -61.176346, 44.85149, -60.512726, 47.532265, -59.826584, 50.30404, -59.123543, 53.14407, -58.40924, 56.029594, -57.689304, 58.937878, -56.969368, 61.846153, -56.25507, 64.73168, -55.552025, 67.57172, -54.865883, 70.34349, -54.20227, 73.02426, -53.56681, 75.591286, -52.4029, 80.29307, -51.419212, 84.26683, -50.660793, 87.330574, -49.999992, 89.99997)
 width = 8.0
 width_curve = SubResource("Curve_algeo")
 default_color = Color(0, 0, 0, 1)
 script = ExtResource("2_algeo")
 path = NodePath("../Path")
 
-[node name="IkTarget" type="Marker2D" parent="Legs/LegMid_L" unique_id=726801538 node_paths=PackedStringArray("target", "adjacent")]
+[node name="IkTarget" type="Marker2D" parent="Legs/LegMid_L" unique_id=726801538 node_paths=PackedStringArray("target", "audio", "adjacent")]
 top_level = true
 position = Vector2(-96, 90)
 script = ExtResource("8_wj5t3")
 target = NodePath("../../StepTargetContainer/LegMid_L_Raycast/LegMid_L_StepTarget")
+audio = NodePath("../../../FootStepPlayer")
 adjacent = NodePath("../../LegFront_L/IkTarget")
 
 [node name="LegBack_L" type="Node2D" parent="Legs" unique_id=1377856179 node_paths=PackedStringArray("root", "path")]
@@ -561,18 +575,19 @@ path = NodePath("Path")
 curve = SubResource("Curve2D_algeo")
 
 [node name="Line" type="Line2D" parent="Legs/LegBack_L" unique_id=763054689 node_paths=PackedStringArray("path")]
-points = PackedVector2Array(-2.0003204, -9.000195, -3.9011712, -7.0129714, -6.0828285, -4.732181, -8.912504, -1.7739279, -12.260593, 1.7262937, -14.088541, 3.6373034, -15.997493, 5.632995, -17.971245, 7.6964316, -19.993599, 9.81068, -22.048353, 11.958799, -24.119308, 14.1238575, -26.190264, 16.288916, -28.245018, 18.437035, -30.267372, 20.551281, -32.241127, 22.61472, -34.150078, 24.61041, -35.978024, 26.52142, -39.32611, 30.021645, -42.155792, 32.979897, -44.337444, 35.26069, -46.238297, 37.24791, -44.681183, 39.514603, -42.894043, 42.116142, -40.57606, 45.49043, -37.83342, 49.482895, -36.33602, 51.66265, -34.77227, 53.939003, -33.15544, 56.29263, -31.498795, 58.70421, -29.815607, 61.154427, -28.119148, 63.623962, -26.422691, 66.0935, -24.739502, 68.54372, -23.082857, 70.95529, -21.466022, 73.308914, -19.902275, 75.585266, -18.404879, 77.76503, -15.662233, 81.7575, -13.344256, 85.13178, -11.557115, 87.73332, -10, 90.000015)
+points = PackedVector2Array(-2.0003204, -9.000195, -3.9011703, -7.012971, -6.0828276, -4.73218, -8.912502, -1.7739267, -12.26059, 1.7262969, -14.088537, 3.6373067, -15.997488, 5.6329994, -17.971241, 7.696437, -19.993591, 9.810684, -22.048346, 11.958805, -24.1193, 14.123863, -26.190256, 16.288921, -28.245007, 18.437042, -30.267363, 20.551289, -32.24111, 22.614727, -34.150066, 24.61042, -35.978012, 26.521431, -39.3261, 30.021652, -42.155773, 32.979904, -44.337433, 35.260696, -46.23828, 37.24792, -44.681168, 39.51461, -42.894024, 42.116154, -40.57605, 45.49043, -37.83341, 49.482895, -36.336014, 51.662655, -34.772263, 53.939003, -33.15543, 56.292625, -31.498783, 58.704205, -29.8156, 61.15442, -28.11914, 63.623955, -26.422682, 66.09348, -24.739496, 68.5437, -23.082851, 70.95528, -21.466019, 73.3089, -19.90227, 75.58525, -18.404875, 77.76501, -15.662231, 81.75748, -13.344255, 85.13175, -11.557114, 87.73329, -10, 89.999985)
 width = 8.0
 width_curve = SubResource("Curve_algeo")
 default_color = Color(0, 0, 0, 1)
 script = ExtResource("2_algeo")
 path = NodePath("../Path")
 
-[node name="IkTarget" type="Marker2D" parent="Legs/LegBack_L" unique_id=293464815 node_paths=PackedStringArray("target", "adjacent")]
+[node name="IkTarget" type="Marker2D" parent="Legs/LegBack_L" unique_id=293464815 node_paths=PackedStringArray("target", "audio", "adjacent")]
 top_level = true
 position = Vector2(-56, 90)
 script = ExtResource("8_wj5t3")
 target = NodePath("../../StepTargetContainer/LegBack_L_Raycast/LegBack_L_StepTarget")
+audio = NodePath("../../../FootStepPlayer")
 adjacent = NodePath("../../LegMid_L/IkTarget")
 
 [node name="LegFront_R" type="Node2D" parent="Legs" unique_id=1187683862 node_paths=PackedStringArray("root", "path")]
@@ -591,11 +606,12 @@ default_color = Color(0, 0, 0, 1)
 script = ExtResource("2_algeo")
 path = NodePath("../Path")
 
-[node name="IkTarget" type="Marker2D" parent="Legs/LegFront_R" unique_id=531444930 node_paths=PackedStringArray("target", "adjacent")]
+[node name="IkTarget" type="Marker2D" parent="Legs/LegFront_R" unique_id=531444930 node_paths=PackedStringArray("target", "audio", "adjacent")]
 top_level = true
 position = Vector2(126, 90)
 script = ExtResource("8_wj5t3")
 target = NodePath("../../StepTargetContainer/LegFront_R_Raycast/LegFront_R_StepTarget")
+audio = NodePath("../../../FootStepPlayer")
 adjacent = NodePath("../../LegMid_R/IkTarget")
 
 [node name="LegMid_R" type="Node2D" parent="Legs" unique_id=2070321518 node_paths=PackedStringArray("root", "path")]
@@ -614,11 +630,12 @@ default_color = Color(0, 0, 0, 1)
 script = ExtResource("2_algeo")
 path = NodePath("../Path")
 
-[node name="IkTarget" type="Marker2D" parent="Legs/LegMid_R" unique_id=1036476227 node_paths=PackedStringArray("target", "adjacent")]
+[node name="IkTarget" type="Marker2D" parent="Legs/LegMid_R" unique_id=1036476227 node_paths=PackedStringArray("target", "audio", "adjacent")]
 top_level = true
 position = Vector2(96, 90)
 script = ExtResource("8_wj5t3")
 target = NodePath("../../StepTargetContainer/LegMid_R_Raycast/LegMid_R_StepTarget")
+audio = NodePath("../../../FootStepPlayer")
 adjacent = NodePath("../../LegBack_R/IkTarget")
 
 [node name="LegBack_R" type="Node2D" parent="Legs" unique_id=1093080940 node_paths=PackedStringArray("root", "path")]
@@ -637,11 +654,12 @@ default_color = Color(0, 0, 0, 1)
 script = ExtResource("2_algeo")
 path = NodePath("../Path")
 
-[node name="IkTarget" type="Marker2D" parent="Legs/LegBack_R" unique_id=1164871801 node_paths=PackedStringArray("target", "adjacent")]
+[node name="IkTarget" type="Marker2D" parent="Legs/LegBack_R" unique_id=1164871801 node_paths=PackedStringArray("target", "audio", "adjacent")]
 top_level = true
 position = Vector2(56, 90)
 script = ExtResource("8_wj5t3")
 target = NodePath("../../StepTargetContainer/LegBack_R_Raycast/LegBack_R_StepTarget")
+audio = NodePath("../../../FootStepPlayer")
 adjacent = NodePath("../../LegBack_L/IkTarget")
 
 [node name="StepTargetContainer" type="Node2D" parent="Legs" unique_id=1334189159]
@@ -752,6 +770,15 @@ one_shot = true
 [node name="PatrolWalkTimer" type="Timer" parent="." unique_id=1786585751]
 one_shot = true
 
+[node name="FootStepPlayer" type="AudioStreamPlayer" parent="." unique_id=2124408444]
+stream = SubResource("AudioStreamRandomizer_it4vu")
+bus = &"Sfx"
+
+[node name="BashPlayer" type="AudioStreamPlayer" parent="." unique_id=653568193]
+stream = ExtResource("14_oaama")
+bus = &"Sfx"
+
+[connection signal="body_entered" from="Body/Head/HurtBox" to="." method="_on_hurt_box_body_entered"]
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
 [connection signal="timeout" from="DetectionTimer" to="." method="_on_detection_timer_timeout"]

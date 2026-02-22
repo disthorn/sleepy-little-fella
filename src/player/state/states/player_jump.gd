@@ -10,7 +10,7 @@ func enter() -> void:
 	player.audio.play_jump()
 
 	var node: GPUParticles2D = player.jump_dust.instantiate()
-	player.add_child(node)
+	player.get_node("InstParticles").add_child(node)
 	node.global_position = player.global_position
 	node.emitting = true
 	

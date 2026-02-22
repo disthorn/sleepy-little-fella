@@ -24,6 +24,7 @@ func enter() -> void:
 	var tween = spider.get_tree().create_tween()
 	tween.tween_property(spider, "global_position", up_target, 1.0).set_trans(Tween.TransitionType.TRANS_SPRING)
 	tween.tween_property(spider, "global_position", down_target, 0.1).set_trans(Tween.TransitionType.TRANS_ELASTIC)
+	tween.tween_callback(func(): spider.get_child(spider.get_child_count() - 1).play())
 	spider.global_position = pos
 	tween.tween_callback(sm.change_state.bind(sm.alert)).set_delay(0.1)
 
@@ -34,6 +35,8 @@ func resolve(delta: float) -> void:
 	spider.look_at_target.position = spider.look_at_target.position.lerp(spider.look_at_target_default, weight)
 
 func exit() -> void:
+	if !spider:
+		return
 	super.exit()
 
 	spider.hurt_area.monitoring = false

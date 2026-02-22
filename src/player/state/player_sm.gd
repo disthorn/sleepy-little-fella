@@ -2,6 +2,8 @@ class_name PlayerStateMachine
 
 var player: Player
 
+var prevent_change: bool
+
 var current_state: PlayerState
 var last_state: PlayerState
 
@@ -14,6 +16,7 @@ var ledge: PlayerLedge
 var ledge_jump: PlayerLedgeJump
 var climb: PlayerClimb
 var climb_slide: PlayerClimbSlide
+var sleep: PlayerSleep
 
 func _init(_player: Player) -> void:
 	player = _player
@@ -27,8 +30,9 @@ func _init(_player: Player) -> void:
 	ledge_jump = PlayerLedgeJump.new(self)
 	climb = PlayerClimb.new(self)
 	climb_slide = PlayerClimbSlide.new(self)
+	sleep = PlayerSleep.new(self)
 
-	current_state = idle
+	current_state = sleep
 	current_state.enter()
 
 func resolve(delta: float) -> void:
@@ -38,6 +42,9 @@ func physics(delta: float) -> void:
 	current_state.physics(delta)
 
 func change_state(new_state: PlayerState) -> void:
+	if prevent_change:
+		return
+
 	current_state.exit()
 	last_state = current_state
 	current_state = new_state

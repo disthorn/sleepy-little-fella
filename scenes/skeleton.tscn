@@ -1,0 +1,257 @@
+[gd_scene format=3 uid="uid://chxpn6pdjjy7j"]
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_tilo8"]
+target_nodepath = NodePath("../Legs/LegFront_L/IkTarget")
+tip_nodepath = NodePath("Root/LegFront_L/LegFront_L2/LegFront_L3/Node2D")
+ccdik_data_chain_length = 3
+joint_data/0/bone_index = 1
+joint_data/0/bone2d_node = NodePath("Root/LegFront_L")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = true
+joint_data/0/constraint_angle_min = -49.999992
+joint_data/0/constraint_angle_max = 79.99997
+joint_data/0/constraint_angle_invert = false
+joint_data/0/constraint_in_localspace = true
+joint_data/0/editor_draw_gizmo = false
+joint_data/1/bone_index = 2
+joint_data/1/bone2d_node = NodePath("Root/LegFront_L/LegFront_L2")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = -169.04495
+joint_data/1/constraint_angle_max = 360.0
+joint_data/1/constraint_angle_invert = false
+joint_data/1/constraint_in_localspace = true
+joint_data/1/editor_draw_gizmo = false
+joint_data/2/bone_index = 3
+joint_data/2/bone2d_node = NodePath("Root/LegFront_L/LegFront_L2/LegFront_L3")
+joint_data/2/rotate_from_joint = true
+joint_data/2/enable_constraint = true
+joint_data/2/constraint_angle_min = 0.0
+joint_data/2/constraint_angle_max = 0.0
+joint_data/2/constraint_angle_invert = false
+joint_data/2/constraint_in_localspace = true
+joint_data/2/editor_draw_gizmo = false
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_pbvs3"]
+target_nodepath = NodePath("../Legs/LegMid_L/IkTarget")
+tip_nodepath = NodePath("Root/LegMid_L/LegMid_L2/LegMid_L3/Node2D")
+ccdik_data_chain_length = 3
+joint_data/0/bone_index = 4
+joint_data/0/bone2d_node = NodePath("Root/LegMid_L")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = true
+joint_data/0/constraint_angle_min = -45.0
+joint_data/0/constraint_angle_max = 99.999985
+joint_data/0/constraint_angle_invert = false
+joint_data/0/constraint_in_localspace = true
+joint_data/0/editor_draw_gizmo = false
+joint_data/1/bone_index = 5
+joint_data/1/bone2d_node = NodePath("Root/LegMid_L/LegMid_L2")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = -169.04495
+joint_data/1/constraint_angle_max = 360.0
+joint_data/1/constraint_angle_invert = false
+joint_data/1/constraint_in_localspace = true
+joint_data/1/editor_draw_gizmo = false
+joint_data/2/bone_index = 6
+joint_data/2/bone2d_node = NodePath("Root/LegMid_L/LegMid_L2/LegMid_L3")
+joint_data/2/rotate_from_joint = true
+joint_data/2/enable_constraint = true
+joint_data/2/constraint_angle_min = 0.0
+joint_data/2/constraint_angle_max = 0.0
+joint_data/2/constraint_angle_invert = false
+joint_data/2/constraint_in_localspace = true
+joint_data/2/editor_draw_gizmo = false
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_txkty"]
+target_nodepath = NodePath("../Legs/LegFront_R/IkTarget")
+tip_nodepath = NodePath("Root/LegFront_R/LegFront_R2/LegFront_R3/Node2D")
+ccdik_data_chain_length = 3
+joint_data/0/bone_index = 10
+joint_data/0/bone2d_node = NodePath("Root/LegFront_R")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = true
+joint_data/0/constraint_angle_min = 99.999985
+joint_data/0/constraint_angle_max = -130.0
+joint_data/0/constraint_angle_invert = true
+joint_data/0/constraint_in_localspace = true
+joint_data/0/editor_draw_gizmo = false
+joint_data/1/bone_index = 11
+joint_data/1/bone2d_node = NodePath("Root/LegFront_R/LegFront_R2")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = 169.04495
+joint_data/1/constraint_angle_max = 360.0
+joint_data/1/constraint_angle_invert = true
+joint_data/1/constraint_in_localspace = true
+joint_data/1/editor_draw_gizmo = false
+joint_data/2/bone_index = 12
+joint_data/2/bone2d_node = NodePath("Root/LegFront_R/LegFront_R2/LegFront_R3")
+joint_data/2/rotate_from_joint = true
+joint_data/2/enable_constraint = true
+joint_data/2/constraint_angle_min = 0.0
+joint_data/2/constraint_angle_max = 0.0
+joint_data/2/constraint_angle_invert = false
+joint_data/2/constraint_in_localspace = true
+joint_data/2/editor_draw_gizmo = false
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_ivqcw"]
+target_nodepath = NodePath("../Legs/LegMid_R/IkTarget")
+tip_nodepath = NodePath("Root/LegMid_R/LegMid_R2/LegMid_R3/Node2D")
+ccdik_data_chain_length = 3
+joint_data/0/bone_index = 13
+joint_data/0/bone2d_node = NodePath("Root/LegMid_R")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = true
+joint_data/0/constraint_angle_min = 79.99997
+joint_data/0/constraint_angle_max = -130.0
+joint_data/0/constraint_angle_invert = true
+joint_data/0/constraint_in_localspace = true
+joint_data/0/editor_draw_gizmo = false
+joint_data/1/bone_index = 14
+joint_data/1/bone2d_node = NodePath("Root/LegMid_R/LegMid_R2")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = 169.04495
+joint_data/1/constraint_angle_max = 360.0
+joint_data/1/constraint_angle_invert = true
+joint_data/1/constraint_in_localspace = true
+joint_data/1/editor_draw_gizmo = false
+joint_data/2/bone_index = 15
+joint_data/2/bone2d_node = NodePath("Root/LegMid_R/LegMid_R2/LegMid_R3")
+joint_data/2/rotate_from_joint = true
+joint_data/2/enable_constraint = true
+joint_data/2/constraint_angle_min = 0.0
+joint_data/2/constraint_angle_max = 0.0
+joint_data/2/constraint_angle_invert = false
+joint_data/2/constraint_in_localspace = true
+joint_data/2/editor_draw_gizmo = false
+
+[sub_resource type="SkeletonModificationStack2D" id="SkeletonModificationStack2D_bnirc"]
+enabled = true
+modification_count = 4
+modifications/0 = SubResource("SkeletonModification2DCCDIK_tilo8")
+modifications/1 = SubResource("SkeletonModification2DCCDIK_pbvs3")
+modifications/2 = SubResource("SkeletonModification2DCCDIK_txkty")
+modifications/3 = SubResource("SkeletonModification2DCCDIK_ivqcw")
+
+[node name="Skeleton" type="Skeleton2D" unique_id=862316572]
+modulate = Color(1, 1, 1, 0.095000006)
+modification_stack = SubResource("SkeletonModificationStack2D_bnirc")
+
+[node name="Root" type="Bone2D" parent="." unique_id=308089015]
+position = Vector2(0, 20)
+rest = Transform2D(1, 0, 0, 1, 0, 20)
+
+[node name="LegFront_L" type="Bone2D" parent="Root" unique_id=2004712438]
+position = Vector2(-51.000286, -7.6293945e-06)
+rotation = 3.0316544
+scale = Vector2(0.9999654, 0.9999654)
+rest = Transform2D(-0.99392855, 0.109713174, -0.109713174, -0.99392855, -51.000286, -7.6293945e-06)
+auto_calculate_length_and_angle = false
+length = 64.0
+bone_angle = 0.0
+
+[node name="LegFront_L2" type="Bone2D" parent="Root/LegFront_L" unique_id=927797543]
+position = Vector2(64.00104, -4.005432e-05)
+rotation = -1.281975
+scale = Vector2(1.0000008, 1.0000008)
+rest = Transform2D(0.2848228, -0.95858103, 0.95858103, 0.2848228, 64.00104, -4.005432e-05)
+auto_calculate_length_and_angle = false
+length = 64.0
+bone_angle = 0.29533634
+
+[node name="LegFront_L3" type="Bone2D" parent="Root/LegFront_L/LegFront_L2" unique_id=623567365]
+position = Vector2(64.001564, -0.00019073486)
+scale = Vector2(1.000013, 1.000013)
+rest = Transform2D(1.000013, 0, 0, 1.000013, 64.001564, -0.00019073486)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="Node2D" type="Node2D" parent="Root/LegFront_L/LegFront_L2/LegFront_L3" unique_id=1593130872]
+
+[node name="LegMid_L" type="Bone2D" parent="Root" unique_id=543763233]
+position = Vector2(-52.000427, -16.00012)
+rotation = 2.7592838
+scale = Vector2(0.9999674, 0.9999674)
+rest = Transform2D(-0.9277755, 0.3730515, -0.3730515, -0.9277755, -52.000427, -16.00012)
+auto_calculate_length_and_angle = false
+length = 64.0
+bone_angle = 0.0
+
+[node name="LegMid_L2" type="Bone2D" parent="Root/LegMid_L" unique_id=741263806]
+position = Vector2(64.00074, -0.00035762787)
+rotation = -1.4311537
+scale = Vector2(0.9999969, 0.9999969)
+rest = Transform2D(0.13918889, -0.990263, 0.990263, 0.13918889, 64.00074, -0.00035762787)
+auto_calculate_length_and_angle = false
+length = 64.0
+bone_angle = 0.29533634
+
+[node name="LegMid_L3" type="Bone2D" parent="Root/LegMid_L/LegMid_L2" unique_id=912426745]
+position = Vector2(64.00163, -0.00012207031)
+scale = Vector2(1.0000165, 1.0000165)
+rest = Transform2D(1.0000165, 0, 0, 1.0000165, 64.00163, -0.00012207031)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="Node2D" type="Node2D" parent="Root/LegMid_L/LegMid_L2/LegMid_L3" unique_id=2065625020]
+
+[node name="LegFront_R" type="Bone2D" parent="Root" unique_id=97721563]
+position = Vector2(48.000366, 0)
+rotation = 0.11992231
+scale = Vector2(0.99996644, 0.99996644)
+rest = Transform2D(0.9927846, 0.11963106, -0.11963106, 0.9927846, 48.000366, 0)
+auto_calculate_length_and_angle = false
+length = 64.0
+bone_angle = 0.0
+
+[node name="LegFront_R2" type="Bone2D" parent="Root/LegFront_R" unique_id=140050951]
+position = Vector2(64.00084, -0.00054073334)
+rotation = 1.2229677
+scale = Vector2(1.0000005, 1.0000005)
+rest = Transform2D(0.3408574, 0.9401156, -0.9401156, 0.3408574, 64.00084, -0.00054073334)
+auto_calculate_length_and_angle = false
+length = 64.0
+bone_angle = 0.29533634
+
+[node name="LegFront_R3" type="Bone2D" parent="Root/LegFront_R/LegFront_R2" unique_id=425859286]
+position = Vector2(64.00122, -0.0006866455)
+scale = Vector2(1.0000113, 1.0000113)
+rest = Transform2D(1.0000113, 0, 0, 1.0000113, 64.00122, -0.0006866455)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="Node2D" type="Node2D" parent="Root/LegFront_R/LegFront_R2/LegFront_R3" unique_id=549537391]
+
+[node name="LegMid_R" type="Bone2D" parent="Root" unique_id=215596469]
+position = Vector2(48.00024, -16.000103)
+rotation = 0.36890587
+scale = Vector2(0.99996406, 0.99996406)
+rest = Transform2D(0.93268895, 0.36058217, -0.36058217, 0.93268895, 48.00024, -16.000103)
+auto_calculate_length_and_angle = false
+length = 64.0
+bone_angle = 0.0
+
+[node name="LegMid_R2" type="Bone2D" parent="Root/LegMid_R" unique_id=1557621697]
+position = Vector2(64.00174, -0.0005264282)
+rotation = 1.38564
+scale = Vector2(0.9999982, 0.9999982)
+rest = Transform2D(0.18409984, 0.98290575, -0.98290575, 0.18409984, 64.00174, -0.0005264282)
+auto_calculate_length_and_angle = false
+length = 64.0
+bone_angle = 0.29533634
+
+[node name="LegMid_R3" type="Bone2D" parent="Root/LegMid_R/LegMid_R2" unique_id=1400219422]
+position = Vector2(64.00259, 0.00022125244)
+scale = Vector2(1.000401, 1.000401)
+rest = Transform2D(1.000401, 0, 0, 1.000401, 64.00259, 0.00022125244)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="Node2D" type="Node2D" parent="Root/LegMid_R/LegMid_R2/LegMid_R3" unique_id=169233802]

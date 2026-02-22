@@ -6,6 +6,8 @@ func _init(_sm: PlayerStateMachine) -> void:
 	name = 'InAir'
 
 func enter() -> void:
+	super.enter()
+
 	if player.anim.animation != "jump":
 		player.anim.play("jump")
 		if player.curr_y_vel < 0.0:
@@ -32,8 +34,9 @@ func resolve(delta: float) -> void:
 	if player.coyote_timer.time_left > 0.0 && Input.is_action_just_pressed("jump"):
 		sm.change_state(sm.jump)
 	elif player.is_on_floor() && player.curr_y_vel >= 0.0:
+		player.audio.play_land()
 		var node: GPUParticles2D = player.jump_dust.instantiate()
-		player.add_child(node)
+		player.get_node("InstParticles").add_child(node)
 		node.global_position = player.global_position
 		node.emitting = true
 

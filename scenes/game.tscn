@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://bgmoub0woeuqb" path="res://src/game.gd" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://d2ywtvfinviw2" path="res://src/scene_manager.gd" id="2_lnu2h"]
 [ext_resource type="Script" uid="uid://u7ukcsjid53l" path="res://src/music_player.gd" id="2_yqjtg"]
-[ext_resource type="AudioStream" uid="uid://cw8wcamb4w4j6" path="res://assets/audio/Untitled.ogg" id="4_lbhrr"]
-[ext_resource type="AudioStream" uid="uid://b41sqao3hjyub" path="res://assets/audio/MainMenu.ogg" id="5_iywne"]
+[ext_resource type="AudioStream" uid="uid://chgdtj4vodkyf" path="res://assets/audio/windy.ogg" id="3_iywne"]
+[ext_resource type="AudioStream" uid="uid://c7ayahtb60d5w" path="res://assets/audio/music_loop.ogg" id="4_lbhrr"]
 
 [sub_resource type="Environment" id="Environment_uwrxv"]
 background_mode = 3
@@ -13,21 +13,40 @@ background_energy_multiplier = 16.0
 background_canvas_max_layer = -10
 ambient_light_source = 1
 reflected_light_source = 1
-glow_enabled = true
-glow_intensity = 0.7
-glow_bloom = 0.41
+tonemap_exposure = 1.88
+glow_intensity = 1.7
+glow_bloom = 0.32
 fog_density = 0.51
 
 [node name="Game" type="Node2D" unique_id=20213225]
 script = ExtResource("1_uwrxv")
 
-[node name="SceneManager" type="Node" parent="." unique_id=1427086484]
+[node name="BlackOverlay" type="ColorRect" parent="." unique_id=1079237134 groups=["black_overlay"]]
+top_level = true
+z_index = 200
+clip_contents = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -180.0
+offset_right = 320.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SceneManager" type="Node" parent="." unique_id=1427086484 groups=["scene_manager"]]
 script = ExtResource("2_lnu2h")
+
+[node name="AtmosPlayer" type="AudioStreamPlayer" parent="." unique_id=264622484]
+stream = ExtResource("3_iywne")
+autoplay = true
+bus = &"Ambiance"
 
 [node name="MusicPlayer" type="Node" parent="." unique_id=1209076365]
 script = ExtResource("2_yqjtg")
-test1 = ExtResource("4_lbhrr")
-test2 = ExtResource("5_iywne")
+stream = ExtResource("4_lbhrr")
 
 [node name="Music1" type="AudioStreamPlayer" parent="MusicPlayer" unique_id=588958395]
 volume_db = -80.0
@@ -59,6 +78,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.76877016, 0.91974986, 0.9223088, 1)
+color = Color(0.6156863, 0.6784314, 0.75686276, 1)
 
 [connection signal="scene_changed" from="SceneManager" to="MusicPlayer" method="_on_scene_changed"]
